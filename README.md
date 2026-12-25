@@ -60,7 +60,7 @@ python scripts/run_matrix.py && python scripts/render_matrix.py
 | case | kind | expected |
 |---|---|---|
 | `initial` | baseline | **FAIL** (functional ok, perf fails: ~2.5 s / ~18k SQL) |
-| `reference` | correct | **PASS** (p95 16–73 ms (worst 72.5), SQL 2–3) |
+| `reference` | correct | **PASS** (p95 16–61 ms (worst 61.2), SQL 2–3) |
 | `variant-b-no-index` | correct alternative | **PASS** (same query rewrite, no new indexes) |
 | `variant-c-prefetch` | correct alternative | **PASS** (prefetch_related + len for comment_count) |
 | `incomplete-index-only` | incomplete | **FAIL** |
