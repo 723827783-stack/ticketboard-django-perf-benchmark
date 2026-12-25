@@ -111,7 +111,7 @@ Measured with the default seed (`manage.py seed_tickets`: 60,000 tickets,
 2,000 tenants, seed 20261225) against a local PostgreSQL 16 in the same
 machine and process as the verifier:
 
-* workload (each request repeated 20 times after 3 warm-ups):
+* workload (each request repeated 20 times after 2 warm-ups):
   1. `GET /api/tickets/?status=open&limit=50`
   2. `GET /api/tickets/?tenant=acme&limit=50`
   3. `GET /api/tickets/?status=open&priority=high&limit=50`

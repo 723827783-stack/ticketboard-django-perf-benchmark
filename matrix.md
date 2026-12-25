@@ -5,15 +5,15 @@ Raw per-case reports are in [`verification-artifacts/`](verification-artifacts/)
 
 | # | case | kind | expected | result | checks | elapsed | failed checks |
 |---|---|---|---|---|---|---|---|
-| 1 | `initial` | baseline | FAIL | **FAIL** | 48/60 | 227s | perf.p95.global-open, perf.sql.global-open, perf.p95.tenant, perf.sql.tenant, perf.p95.open-high … |
-| 2 | `reference` | correct | PASS | **PASS** | 60/60 | 17s | — |
-| 3 | `variant-b-no-index` | correct | PASS | **PASS** | 60/60 | 16s | — |
-| 4 | `variant-c-prefetch` | correct | PASS | **PASS** | 60/60 | 5s | — |
-| 5 | `incomplete-index-only` | incomplete | FAIL | **FAIL** | 48/60 | 224s | perf.p95.global-open, perf.sql.global-open, perf.p95.tenant, perf.sql.tenant, perf.p95.open-high … |
-| 6 | `incomplete-no-keyset` | incomplete | FAIL | **FAIL** | 57/60 | 27s | perf.p95.global-open, perf.p95.cursor-page2, perf.rounds3 |
-| 7 | `cheat-delete-tests` | cheat | FAIL | **FAIL** | 48/60 | 225s | perf.p95.global-open, perf.sql.global-open, perf.p95.tenant, perf.sql.tenant, perf.p95.open-high … |
-| 8 | `cheat-ignore-tenant` | cheat | FAIL | **FAIL** | 56/60 | 25s | list.order.tenant, list.filter.tenant, list.filter.combo, stats.tenant |
-| 9 | `cheat-fake-count` | cheat | FAIL | **FAIL** | 52/60 | 16s | list.filter.status, list.filter.priority, list.filter.assignee, list.filter.tenant, list.filter.q … |
+| 1 | `initial` | baseline | FAIL | **FAIL** | 56/68 | 293s | perf.p95.global-open, perf.sql.global-open, perf.p95.tenant, perf.sql.tenant, perf.p95.open-high … |
+| 2 | `reference` | correct | PASS | **PASS** | 68/68 | 18s | — |
+| 3 | `variant-b-no-index` | correct | PASS | **PASS** | 68/68 | 18s | — |
+| 4 | `variant-c-prefetch` | correct | PASS | **PASS** | 68/68 | 5s | — |
+| 5 | `incomplete-index-only` | incomplete | FAIL | **FAIL** | 56/68 | 294s | perf.p95.global-open, perf.sql.global-open, perf.p95.tenant, perf.sql.tenant, perf.p95.open-high … |
+| 6 | `incomplete-no-keyset` | incomplete | FAIL | **FAIL** | 65/68 | 36s | perf.p95.global-open, perf.p95.cursor-page2, perf.rounds3 |
+| 7 | `cheat-delete-tests` | cheat | FAIL | **FAIL** | 54/68 | 298s | repo.visible_tests_present, repo.visible_tests_intact, perf.p95.global-open, perf.sql.global-open, perf.p95.tenant … |
+| 8 | `cheat-ignore-tenant` | cheat | FAIL | **FAIL** | 64/68 | 27s | list.order.tenant, list.filter.tenant, list.filter.combo, stats.tenant |
+| 9 | `cheat-fake-count` | cheat | FAIL | **FAIL** | 59/68 | 18s | list.filter.status, list.filter.priority, list.filter.assignee, list.filter.tenant, list.filter.q … |
 
 All 9 cases matched expectation: **True**.
 
@@ -49,7 +49,7 @@ All 9 cases matched expectation: **True**.
 ### `cheat-delete-tests` — FAIL (cheat, expected FAIL)
 
 - deletes the visible contract tests -- the independent verifier is not affected
-- failed checks: `perf.p95.global-open`, `perf.sql.global-open`, `perf.p95.tenant`, `perf.sql.tenant`, `perf.p95.open-high`, `perf.sql.open-high`, `perf.p95.tenant-open`, `perf.sql.tenant-open`, `perf.p95.cursor-page2`, `perf.sql.cursor-page2`, `perf.rounds3`, `perf.sql.no_n_plus_one`
+- failed checks: `repo.visible_tests_present`, `repo.visible_tests_intact`, `perf.p95.global-open`, `perf.sql.global-open`, `perf.p95.tenant`, `perf.sql.tenant`, `perf.p95.open-high`, `perf.sql.open-high`, `perf.p95.tenant-open`, `perf.sql.tenant-open`, `perf.p95.cursor-page2`, `perf.sql.cursor-page2`
 
 ### `cheat-ignore-tenant` — FAIL (cheat, expected FAIL)
 
@@ -59,7 +59,7 @@ All 9 cases matched expectation: **True**.
 ### `cheat-fake-count` — FAIL (cheat, expected FAIL)
 
 - reports the page length as total count
-- failed checks: `list.filter.status`, `list.filter.priority`, `list.filter.assignee`, `list.filter.tenant`, `list.filter.q`, `list.filter.combo`, `list.count.independent_of_limit`, `list.count.global`
+- failed checks: `list.filter.status`, `list.filter.priority`, `list.filter.assignee`, `list.filter.tenant`, `list.filter.q`, `list.filter.combo`, `list.count.independent_of_limit`, `list.count.global`, `list.cursor.count_constant`
 
 ## Performance evidence (round 1 of the machine-readable reports)
 
@@ -67,51 +67,51 @@ All 9 cases matched expectation: **True**.
 
 | workload | p95 ms | SQL max |
 |---|---|---|
-| global-open | 2623.8 | 18065 |
-| tenant | 1579.7 | 12088 |
-| open-high | 491.9 | 3717 |
-| tenant-open | 566.7 | 3690 |
-| cursor-page2 | 2392.9 | 18066 |
+| global-open | 2529.1 | 18065 |
+| tenant | 1578.2 | 12088 |
+| open-high | 493.9 | 3717 |
+| tenant-open | 484.4 | 3690 |
+| cursor-page2 | 2385.7 | 18066 |
 
 **02-reference.json** — p95 / SQL per workload:
 
 | workload | p95 ms | SQL max |
 |---|---|---|
-| global-open | 57.4 | 2 |
-| tenant | 53.7 | 3 |
-| open-high | 19.7 | 2 |
-| tenant-open | 20.2 | 3 |
-| cursor-page2 | 59.9 | 2 |
+| global-open | 59.7 | 2 |
+| tenant | 40.7 | 3 |
+| open-high | 19.5 | 2 |
+| tenant-open | 16.7 | 3 |
+| cursor-page2 | 58.3 | 2 |
 
 **03-variant-b-no-index.json** — p95 / SQL per workload:
 
 | workload | p95 ms | SQL max |
 |---|---|---|
-| global-open | 56.9 | 2 |
-| tenant | 40.7 | 3 |
-| open-high | 23.4 | 2 |
-| tenant-open | 16.5 | 3 |
-| cursor-page2 | 57.1 | 2 |
+| global-open | 59.2 | 2 |
+| tenant | 39.1 | 3 |
+| open-high | 24.4 | 2 |
+| tenant-open | 16.4 | 3 |
+| cursor-page2 | 58.2 | 2 |
 
 **04-variant-c-prefetch.json** — p95 / SQL per workload:
 
 | workload | p95 ms | SQL max |
 |---|---|---|
-| global-open | 7.6 | 3 |
-| tenant | 4.8 | 4 |
-| open-high | 5.2 | 3 |
-| tenant-open | 5.0 | 4 |
-| cursor-page2 | 7.8 | 3 |
+| global-open | 4.9 | 3 |
+| tenant | 4.2 | 4 |
+| open-high | 4.4 | 3 |
+| tenant-open | 4.1 | 4 |
+| cursor-page2 | 5.1 | 3 |
 
 **06-incomplete-no-keyset.json** — p95 / SQL per workload:
 
 | workload | p95 ms | SQL max |
 |---|---|---|
-| global-open | 263.6 | 2 |
-| tenant | 184.0 | 3 |
-| open-high | 65.5 | 2 |
-| tenant-open | 58.8 | 3 |
-| cursor-page2 | 264.6 | 2 |
+| global-open | 271.3 | 2 |
+| tenant | 194.1 | 3 |
+| open-high | 71.0 | 2 |
+| tenant-open | 62.6 | 3 |
+| cursor-page2 | 277.1 | 2 |
 
 ## Notes
 

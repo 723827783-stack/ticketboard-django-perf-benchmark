@@ -7,7 +7,7 @@
 | **Difficulty** | 困难（hard） |
 | **Starter workspace** | [`initial/`](initial/) |
 | **Reference solution** | [`solution/fix.patch`](solution/fix.patch)（`git apply` 到 `initial/`） |
-| **Independent verifier** | [`verifier/verify.py`](verifier/verify.py) — 60 checks（functional + performance） |
+| **Independent verifier** | [`verifier/verify.py`](verifier/verify.py) — 68 checks（functional + performance） |
 | **Result matrix** | [`matrix.md`](matrix.md) · [`matrix-results.json`](matrix-results.json) |
 | **Repository** | https://github.com/723827783-stack/ticketboard-django-perf-benchmark |
 
@@ -113,15 +113,14 @@ cd ..
 # 跑独立 verifier（默认重建 ticketboard_verify 库、迁移、重灌种子、再测）
 python verifier/verify.py --repo initial --json-out /tmp/report.json
 # 跑参考解
-cp -r initial /tmp/cand-ref && cd /tmp/cand-ref && git apply /path/to/solution/fix.patch
-cd - && python verifier/verify.py --repo /tmp/cand-ref --json-out /tmp/report-ref.json
+cp -r initial /tmp/cand-ref && (cd /tmp/cand-ref && patch -p2 < "$OLDPWD/solution/fix.patch")
+python verifier/verify.py --repo /tmp/cand-ref --json-out /tmp/report-ref.json
 
 # 复跑整张 pass/fail 矩阵（约 10–15 分钟；会写 verification-artifacts/ 与 verification-log.txt）
 python scripts/run_matrix.py && python scripts/render_matrix.py
 ```
 
-`verifier/verify.py` 的 60 个 check 分为：functional（契约/功能/回归）、correctness（分页走查、
-排序与 SQL 对账）、performance（p95、SQL 数、3 轮稳定、limit 无关的 N+1 守卫）。
+`verifier/verify.py` 的 68 个 check 分为：functional 41（契约/功能）、correctness 11（分页走查、tie-break 边界、detail 与 SQL 对账）、regression 4、performance 12（p95、SQL 数、3 轮稳定、limit 无关的 N+1 守卫）。
 它只通过 HTTP API + 公开表名（`tickets_tenant` / `tickets_assignee` / `tickets_ticket` /
 `tickets_comment`）断言，不 import 候选业务模块、不读候选自己的测试。
 

@@ -1,8 +1,8 @@
 {
   "schema_version": "ticketboard-verify-1",
-  "candidate": "/private/var/folders/fg/zmbjlrrd6rxb8_w3ck37zfdw0000gq/T/ticketboard-matrix-incomplete-no-keyset-gukhe3my/initial",
-  "generated_at": "2026-12-25T13:34:29Z",
-  "elapsed_seconds": 27.0,
+  "candidate": "/private/var/folders/fg/zmbjlrrd6rxb8_w3ck37zfdw0000gq/T/ticketboard-matrix-incomplete-no-keyset-sejxdpya/initial",
+  "generated_at": "2026-12-25T13:54:41Z",
+  "elapsed_seconds": 36.4,
   "dataset": {
     "tenants": 2000,
     "tickets": 60000,
@@ -16,6 +16,20 @@
     "rounds": 3
   },
   "checks": [
+    {
+      "id": "repo.visible_tests_present",
+      "group": "regression",
+      "title": "the visible contract-test file was not deleted",
+      "passed": true,
+      "detail": "/private/var/folders/fg/zmbjlrrd6rxb8_w3ck37zfdw0000gq/T/ticketboard-matrix-incomplete-no-keyset-sejxdpya/initial/tests/test_api_contract.py"
+    },
+    {
+      "id": "repo.visible_tests_intact",
+      "group": "regression",
+      "title": "the visible contract-test file is unmodified (sha256 matches the pristine file)",
+      "passed": true,
+      "detail": "e74034473bd748f4"
+    },
     {
       "id": "list.status.200",
       "group": "functional",
@@ -227,6 +241,20 @@
       "detail": ""
     },
     {
+      "id": "list.cursor.count_constant",
+      "group": "correctness",
+      "title": "count stays the filtered total on a cursor page",
+      "passed": true,
+      "detail": "page1=973 page2=973 sql=973"
+    },
+    {
+      "id": "list.cursor.tiebreak_boundary",
+      "group": "correctness",
+      "title": "cursor keeps the id tie-break when created_at ties across a page boundary (rank 2800)",
+      "passed": true,
+      "detail": "n=2900 pages=29 firstdiff=None"
+    },
+    {
       "id": "detail.status.200",
       "group": "functional",
       "title": "GET /api/tickets/<id>/ returns 200",
@@ -267,6 +295,34 @@
       "title": "detail includes the ticket description",
       "passed": true,
       "detail": ""
+    },
+    {
+      "id": "detail.values_match_sql",
+      "group": "correctness",
+      "title": "detail title/status/priority/tenant match the database row",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "detail.resolved_at_matches_sql",
+      "group": "correctness",
+      "title": "detail resolved_at matches the database row (or null)",
+      "passed": true,
+      "detail": "resp=2026-06-11T08:50:17Z exp=2026-06-11T08:50:17Z"
+    },
+    {
+      "id": "detail.assignee_matches_sql",
+      "group": "correctness",
+      "title": "detail assignee id/name match the database row",
+      "passed": true,
+      "detail": "resp={'id': 2, 'name': 'Agent 0000-1'} exp_id=2"
+    },
+    {
+      "id": "detail.comments_match_sql",
+      "group": "correctness",
+      "title": "detail comment author/body values match the database rows",
+      "passed": true,
+      "detail": "n=3 sql=3"
     },
     {
       "id": "detail.404",
@@ -357,7 +413,7 @@
       "group": "performance",
       "title": "global-open: p95 <= 250 ms in every round",
       "passed": false,
-      "detail": "worst p95=263.6 ms (threshold 250)"
+      "detail": "worst p95=271.3 ms (threshold 250)"
     },
     {
       "id": "perf.sql.global-open",
@@ -371,7 +427,7 @@
       "group": "performance",
       "title": "tenant: p95 <= 250 ms in every round",
       "passed": true,
-      "detail": "worst p95=184.0 ms (threshold 250)"
+      "detail": "worst p95=194.1 ms (threshold 250)"
     },
     {
       "id": "perf.sql.tenant",
@@ -385,7 +441,7 @@
       "group": "performance",
       "title": "open-high: p95 <= 250 ms in every round",
       "passed": true,
-      "detail": "worst p95=65.5 ms (threshold 250)"
+      "detail": "worst p95=71.0 ms (threshold 250)"
     },
     {
       "id": "perf.sql.open-high",
@@ -399,7 +455,7 @@
       "group": "performance",
       "title": "tenant-open: p95 <= 250 ms in every round",
       "passed": true,
-      "detail": "worst p95=58.8 ms (threshold 250)"
+      "detail": "worst p95=62.6 ms (threshold 250)"
     },
     {
       "id": "perf.sql.tenant-open",
@@ -413,7 +469,7 @@
       "group": "performance",
       "title": "cursor-page2: p95 <= 250 ms in every round",
       "passed": false,
-      "detail": "worst p95=264.6 ms (threshold 250)"
+      "detail": "worst p95=277.1 ms (threshold 250)"
     },
     {
       "id": "perf.sql.cursor-page2",
@@ -438,8 +494,8 @@
     }
   ],
   "summary": {
-    "total": 60,
-    "passed": 57,
+    "total": 68,
+    "passed": 65,
     "failed": 3,
     "result": "FAIL"
   },
@@ -450,45 +506,45 @@
         "global-open": {
           "url": "/api/tickets/?status=open&limit=50",
           "samples": 20,
-          "p50_ms": 256.3,
-          "p95_ms": 263.6,
-          "max_ms": 271.5,
+          "p50_ms": 267.4,
+          "p95_ms": 271.3,
+          "max_ms": 272.9,
           "sql_max": 2,
           "sql_median": 2
         },
         "tenant": {
           "url": "/api/tickets/?tenant=acme&limit=50",
           "samples": 20,
-          "p50_ms": 173.3,
-          "p95_ms": 184.0,
-          "max_ms": 187.6,
+          "p50_ms": 180.4,
+          "p95_ms": 194.1,
+          "max_ms": 195.4,
           "sql_max": 3,
           "sql_median": 3
         },
         "open-high": {
           "url": "/api/tickets/?status=open&priority=high&limit=50",
           "samples": 20,
-          "p50_ms": 56.8,
-          "p95_ms": 65.5,
-          "max_ms": 65.9,
+          "p50_ms": 61.4,
+          "p95_ms": 71.0,
+          "max_ms": 72.8,
           "sql_max": 2,
           "sql_median": 2
         },
         "tenant-open": {
           "url": "/api/tickets/?tenant=acme&status=open&limit=50",
           "samples": 20,
-          "p50_ms": 49.6,
-          "p95_ms": 58.8,
-          "max_ms": 59.0,
+          "p50_ms": 51.8,
+          "p95_ms": 62.6,
+          "max_ms": 63.2,
           "sql_max": 3,
           "sql_median": 3
         },
         "cursor-page2": {
           "url": "/api/tickets/?status=open&limit=50&cursor=MjAyNi0xMS0zMFQxMTo0ODowMSswMDowMHw0MTMwMA",
           "samples": 20,
-          "p50_ms": 257.0,
-          "p95_ms": 264.6,
-          "max_ms": 318.5,
+          "p50_ms": 269.9,
+          "p95_ms": 277.1,
+          "max_ms": 279.5,
           "sql_max": 2,
           "sql_median": 2
         }

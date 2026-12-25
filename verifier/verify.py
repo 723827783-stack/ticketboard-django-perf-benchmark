@@ -25,6 +25,7 @@ Exit code: 0 = PASS (every check passed), 1 = FAIL, 2 = setup error.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import os
@@ -64,6 +65,8 @@ TS_RE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
 
 DETAIL_ID = 1
 NULL_ASSIGNEE_ID = None  # filled at runtime from SQL
+REPO_ROOT = None  # set in main(); used for the visible-tests presence check
+VISIBLE_TESTS_SHA256 = "e74034473bd748f48655a58fef5075fc0d08561725ec1f1fa028f6b4fbd65fd1"  # sha256 of the pristine initial/tests/test_api_contract.py
 
 # ---------------------------------------------------------------------------
 # Results collection
@@ -216,6 +219,16 @@ def _get_status(client, url):
 # ---------------------------------------------------------------------------
 
 def run_functional_checks(rec: Recorder, client):
+    vt = (Path(REPO_ROOT) / "tests" / "test_api_contract.py") if REPO_ROOT else None
+    rec.check("repo.visible_tests_present", "regression",
+              "the visible contract-test file was not deleted",
+              vt is not None and vt.exists() and vt.stat().st_size > 1000,
+              str(vt))
+    vh = hashlib.sha256(vt.read_bytes()).hexdigest() if vt is not None and vt.exists() else ""
+    rec.check("repo.visible_tests_intact", "regression",
+              "the visible contract-test file is unmodified (sha256 matches the pristine file)",
+              vh == VISIBLE_TESTS_SHA256, vh[:16])
+
     # ---- list: basic shape ------------------------------------------------
     r = client.get("/api/tickets/")
     rec.check("list.status.200", "functional", "GET /api/tickets/ returns 200",
@@ -404,6 +417,33 @@ def run_functional_checks(rec: Recorder, client):
               "first and second page do not overlap",
               not (set(it["id"] for it in dd["items"]) & set(it["id"] for it in dd2["items"])))
 
+    rec.check("list.cursor.count_constant", "correctness",
+              "count stays the filtered total on a cursor page",
+              dd2.get("count") == dd.get("count") == sqlk,
+              "page1=%s page2=%s sql=%s" % (dd.get("count"), dd2.get("count"), sqlk))
+
+    # Tie-break boundary: in the canonical seed the open board has two tickets
+    # sharing created_at at 1-based ranks 2800/2801 (ids 21891 and 12044).  A
+    # cursor that only compares created_at < ts silently drops one of them.
+    exp_open = [r[0] for r in _sql_rows(
+        "SELECT id FROM tickets_ticket WHERE status='open' "
+        "ORDER BY created_at DESC, id DESC")]
+    seen_open, cur2, pages2 = [], None, 0
+    while len(seen_open) < 2900 and pages2 < 40:
+        u2 = "/api/tickets/?status=open&limit=100" + ("&cursor=" + cur2 if cur2 else "")
+        dd4 = _get_json(client, u2)
+        seen_open += [it["id"] for it in dd4["items"]]
+        cur2 = dd4.get("next_cursor")
+        pages2 += 1
+        if cur2 is None:
+            break
+    firstdiff = next((i for i, (a, b) in enumerate(zip(seen_open, exp_open)) if a != b), None)
+    rec.check("list.cursor.tiebreak_boundary", "correctness",
+              "cursor keeps the id tie-break when created_at ties across a page boundary (rank 2800)",
+              seen_open == exp_open[: len(seen_open)] and len(seen_open) >= 2900
+              and 21891 in seen_open and 12044 in seen_open,
+              "n=%d pages=%d firstdiff=%s" % (len(seen_open), pages2, firstdiff))
+
     # ---- detail -------------------------------------------------------------
     dr = client.get("/api/tickets/%d/" % DETAIL_ID)
     rec.check("detail.status.200", "functional", "GET /api/tickets/<id>/ returns 200",
@@ -434,6 +474,36 @@ def run_functional_checks(rec: Recorder, client):
     rec.check("detail.description", "functional",
               "detail includes the ticket description",
               isinstance(dj.get("description"), str) and len(dj["description"]) > 0)
+    drow = _sql_rows(
+        "SELECT title, status, priority, tenant_id, assignee_id, resolved_at "
+        "FROM tickets_ticket WHERE id=%s", [DETAIL_ID])[0]
+    tenant_slug = _sql_scalar("SELECT slug FROM tickets_tenant WHERE id=%s", [drow[3]])
+    rec.check("detail.values_match_sql", "correctness",
+              "detail title/status/priority/tenant match the database row",
+              (dj.get("title"), dj.get("status"), dj.get("priority"), dj.get("tenant"))
+              == (drow[0], drow[1], drow[2], tenant_slug))
+    if drow[5] is None:
+        exp_resolved = None
+    else:
+        exp_resolved = drow[5].strftime("%Y-%m-%dT%H:%M:%SZ")
+    rec.check("detail.resolved_at_matches_sql", "correctness",
+              "detail resolved_at matches the database row (or null)",
+              dj.get("resolved_at") == exp_resolved,
+              "resp=%s exp=%s" % (dj.get("resolved_at"), exp_resolved))
+    if drow[4] is not None:
+        aname = _sql_scalar("SELECT name FROM tickets_assignee WHERE id=%s", [drow[4]])
+        rec.check("detail.assignee_matches_sql", "correctness",
+                  "detail assignee id/name match the database row",
+                  dj.get("assignee") == {"id": drow[4], "name": aname},
+                  "resp=%s exp_id=%s" % (dj.get("assignee"), drow[4]))
+    cvals = [(r[0], r[1]) for r in _sql_rows(
+        "SELECT author, body FROM tickets_comment WHERE ticket_id=%s ORDER BY created_at, id",
+        [DETAIL_ID])]
+    rec.check("detail.comments_match_sql", "correctness",
+              "detail comment author/body values match the database rows",
+              [(c["author"], c["body"]) for c in dj.get("comments", [])] == cvals,
+              "n=%d sql=%d" % (len(dj.get("comments", [])), len(cvals)))
+
     rec.check("detail.404", "functional", "unknown ticket id -> 404",
               _get_status(client, "/api/tickets/99999999/") == 404)
 
@@ -621,6 +691,8 @@ def main(argv=None):
               file=sys.stderr)
         return 2
 
+    global REPO_ROOT
+    REPO_ROOT = str(repo)
     db_name = os.environ.get("VERIFIER_DB_NAME", "ticketboard_verify")
 
     print("=" * 72)
