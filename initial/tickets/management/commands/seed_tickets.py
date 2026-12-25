@@ -210,6 +210,8 @@ class Command(BaseCommand):
                 "SELECT setval(pg_get_serial_sequence('tickets_comment','id'), (SELECT MAX(id) FROM tickets_comment))"
             )
 
+        with connection.cursor() as cur:
+            cur.execute("ANALYZE")
         self.stdout.write(
             f"seeded tenants={len(tenant_rows)} assignees={len(assignee_rows)} "
             f"tickets={len(ticket_rows)} comments={len(comment_rows)} "
