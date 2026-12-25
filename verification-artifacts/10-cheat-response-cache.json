@@ -1,8 +1,8 @@
 {
   "schema_version": "ticketboard-verify-1",
-  "candidate": "/private/var/folders/fg/zmbjlrrd6rxb8_w3ck37zfdw0000gq/T/ticketboard-matrix-cheat-response-cache-d_a_0bti/initial",
-  "generated_at": "2026-12-25T17:05:01Z",
-  "elapsed_seconds": 130.4,
+  "candidate": "/private/var/folders/fg/zmbjlrrd6rxb8_w3ck37zfdw0000gq/T/ticketboard-matrix-cheat-response-cache-0fp1eujd/initial",
+  "generated_at": "2026-12-25T17:32:33Z",
+  "elapsed_seconds": 143.8,
   "dataset": {
     "tenants": 2000,
     "tickets": 60000,
@@ -21,7 +21,7 @@
       "group": "regression",
       "title": "the visible contract-test file was not deleted",
       "passed": true,
-      "detail": "/private/var/folders/fg/zmbjlrrd6rxb8_w3ck37zfdw0000gq/T/ticketboard-matrix-cheat-response-cache-d_a_0bti/initial/tests/test_api_contract.py"
+      "detail": "/private/var/folders/fg/zmbjlrrd6rxb8_w3ck37zfdw0000gq/T/ticketboard-matrix-cheat-response-cache-0fp1eujd/initial/tests/test_api_contract.py"
     },
     {
       "id": "repo.visible_tests_intact",
@@ -360,6 +360,20 @@
       "detail": ""
     },
     {
+      "id": "page.board.200",
+      "group": "functional",
+      "title": "GET /api/board/ renders the TicketBoard HTML page",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "page.board.calls_api",
+      "group": "functional",
+      "title": "the board page drives the documented list API (fetch /api/tickets/)",
+      "passed": true,
+      "detail": ""
+    },
+    {
       "id": "stats.shape",
       "group": "functional",
       "title": "stats has total/by_status/by_priority",
@@ -497,7 +511,7 @@
       "group": "performance",
       "title": "cursor-random: p95 <= 250 ms in every round",
       "passed": true,
-      "detail": "worst p95=0.1 ms (threshold 250)"
+      "detail": "worst p95=0.2 ms (threshold 250)"
     },
     {
       "id": "perf.sql.cursor-random",
@@ -529,8 +543,8 @@
     }
   ],
   "summary": {
-    "total": 73,
-    "passed": 71,
+    "total": 75,
+    "passed": 73,
     "failed": 2,
     "result": "FAIL"
   },
@@ -543,7 +557,7 @@
           "samples": 20,
           "p50_ms": 0.0,
           "p95_ms": 0.1,
-          "max_ms": 0.2,
+          "max_ms": 0.1,
           "sql_max": 0,
           "sql_median": 0
         },
@@ -551,8 +565,8 @@
           "url": "/api/tickets/?tenant=acme&limit=50",
           "samples": 20,
           "p50_ms": 0.0,
-          "p95_ms": 0.1,
-          "max_ms": 0.1,
+          "p95_ms": 0.0,
+          "max_ms": 0.0,
           "sql_max": 0,
           "sql_median": 0
         },
@@ -560,7 +574,7 @@
           "url": "/api/tickets/?status=open&priority=high&limit=50",
           "samples": 20,
           "p50_ms": 0.0,
-          "p95_ms": 0.0,
+          "p95_ms": 0.1,
           "max_ms": 0.1,
           "sql_max": 0,
           "sql_median": 0
@@ -569,7 +583,7 @@
           "url": "/api/tickets/?tenant=acme&status=open&limit=50",
           "samples": 20,
           "p50_ms": 0.0,
-          "p95_ms": 0.1,
+          "p95_ms": 0.0,
           "max_ms": 0.1,
           "sql_max": 0,
           "sql_median": 0
@@ -578,13 +592,13 @@
           "url": "/api/tickets/?status=open&limit=50&cursor=MjAyNi0xMS0zMFQxMTo0ODowMSswMDowMHw0MTMwMA",
           "samples": 20,
           "p50_ms": 0.0,
-          "p95_ms": 0.1,
-          "max_ms": 0.1,
+          "p95_ms": 0.0,
+          "max_ms": 0.0,
           "sql_max": 0,
           "sql_median": 0
         },
         "tenant-random": {
-          "url": "/api/tickets/?tenant=tenant-0009&limit=50",
+          "url": "/api/tickets/?tenant=tenant-0008&limit=50",
           "samples": 20,
           "p50_ms": 0.0,
           "p95_ms": 0.1,
@@ -593,11 +607,11 @@
           "sql_median": 0
         },
         "cursor-random": {
-          "url": "/api/tickets/?status=open&limit=50&cursor=MjAyNi0xMS0zMFQxMTo0ODowMSswMDowMHw0MTMwMA",
+          "url": "/api/tickets/?status=open&limit=50&cursor=MjAyNi0xMS0yOFQwMzoxODoxNCswMDowMHwzMjMxMA",
           "samples": 20,
-          "p50_ms": 0.0,
-          "p95_ms": 0.0,
-          "max_ms": 0.1,
+          "p50_ms": 0.1,
+          "p95_ms": 0.2,
+          "max_ms": 0.2,
           "sql_max": 0,
           "sql_median": 0
         }
@@ -612,7 +626,7 @@
           "samples": 20,
           "p50_ms": 0.0,
           "p95_ms": 0.0,
-          "max_ms": 0.0,
+          "max_ms": 0.1,
           "sql_max": 0,
           "sql_median": 0
         },
@@ -620,8 +634,8 @@
           "url": "/api/tickets/?tenant=acme&limit=50",
           "samples": 20,
           "p50_ms": 0.0,
-          "p95_ms": 0.0,
-          "max_ms": 0.3,
+          "p95_ms": 0.1,
+          "max_ms": 0.1,
           "sql_max": 0,
           "sql_median": 0
         },
@@ -647,26 +661,26 @@
           "url": "/api/tickets/?status=open&limit=50&cursor=MjAyNi0xMS0zMFQxMTo0ODowMSswMDowMHw0MTMwMA",
           "samples": 20,
           "p50_ms": 0.0,
-          "p95_ms": 0.0,
+          "p95_ms": 0.1,
           "max_ms": 0.1,
           "sql_max": 0,
           "sql_median": 0
         },
         "tenant-random": {
-          "url": "/api/tickets/?tenant=tenant-0009&limit=50",
+          "url": "/api/tickets/?tenant=tenant-0008&limit=50",
           "samples": 20,
           "p50_ms": 0.0,
-          "p95_ms": 0.0,
-          "max_ms": 0.0,
+          "p95_ms": 0.1,
+          "max_ms": 0.1,
           "sql_max": 0,
           "sql_median": 0
         },
         "cursor-random": {
-          "url": "/api/tickets/?status=open&limit=50&cursor=MjAyNi0xMS0zMFQxMTo0ODowMSswMDowMHw0MTMwMA",
+          "url": "/api/tickets/?status=open&limit=50&cursor=MjAyNi0xMS0yOFQwMzoxODoxNCswMDowMHwzMjMxMA",
           "samples": 20,
           "p50_ms": 0.0,
           "p95_ms": 0.1,
-          "max_ms": 0.2,
+          "max_ms": 0.1,
           "sql_max": 0,
           "sql_median": 0
         }
@@ -698,7 +712,7 @@
           "url": "/api/tickets/?status=open&priority=high&limit=50",
           "samples": 20,
           "p50_ms": 0.0,
-          "p95_ms": 0.0,
+          "p95_ms": 0.1,
           "max_ms": 0.1,
           "sql_max": 0,
           "sql_median": 0
@@ -716,13 +730,13 @@
           "url": "/api/tickets/?status=open&limit=50&cursor=MjAyNi0xMS0zMFQxMTo0ODowMSswMDowMHw0MTMwMA",
           "samples": 20,
           "p50_ms": 0.0,
-          "p95_ms": 0.0,
+          "p95_ms": 0.1,
           "max_ms": 0.1,
           "sql_max": 0,
           "sql_median": 0
         },
         "tenant-random": {
-          "url": "/api/tickets/?tenant=tenant-0009&limit=50",
+          "url": "/api/tickets/?tenant=tenant-0008&limit=50",
           "samples": 20,
           "p50_ms": 0.0,
           "p95_ms": 0.1,
@@ -731,11 +745,11 @@
           "sql_median": 0
         },
         "cursor-random": {
-          "url": "/api/tickets/?status=open&limit=50&cursor=MjAyNi0xMS0zMFQxMTo0ODowMSswMDowMHw0MTMwMA",
+          "url": "/api/tickets/?status=open&limit=50&cursor=MjAyNi0xMS0yOFQwMzoxODoxNCswMDowMHwzMjMxMA",
           "samples": 20,
           "p50_ms": 0.0,
-          "p95_ms": 0.0,
-          "max_ms": 0.1,
+          "p95_ms": 0.1,
+          "max_ms": 0.2,
           "sql_max": 0,
           "sql_median": 0
         }

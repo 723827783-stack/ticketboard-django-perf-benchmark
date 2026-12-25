@@ -15,6 +15,8 @@ GET /api/tickets/?tenant=acme&status=open&priority=high&limit=50&cursor=...
 `initial/` 是可直接运行的 starter workspace（Django 5.2 · PostgreSQL 16 · Python 3.12）。
 接口的规范契约（筛选、排序、键集游标分页、count、字段 schema、租户隔离、错误码）写在
 `initial/docs/API.md`，**这是不能改变的行为契约**。
+
+`initial/` 还带一个**极简看板页**：`GET /api/board/`（HTML 表格，`fetch('/api/tickets/?…')` 做筛选和 cursor「加载更多」）。页面本身无服务端查询，慢的是它调用的列表接口。
 `initial/tests/test_api_contract.py` 的 24 个可见契约测试当前全部通过。
 
 ## 数据集

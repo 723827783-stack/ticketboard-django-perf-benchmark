@@ -34,7 +34,7 @@
 4. Writes a machine-readable report; exit code 0 = PASS, 1 = FAIL,
    2 = setup error.
 
-Total: **73 checks** (41 functional + 12 correctness + 4 regression + 16 performance).
+Total: **75 checks** (43 functional + 12 correctness + 4 regression + 16 performance).
 
 ## Usage
 

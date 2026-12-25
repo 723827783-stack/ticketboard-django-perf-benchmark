@@ -74,7 +74,7 @@ solution, and acceptance criteria / a verifier (see `TASK.md` § 验收标准).
 * Verified against **PostgreSQL 16** through the `pgserver==0.1.4` embedded
   server (no Docker needed) — `initial/scripts/dev_postgres.py`; a standard
   PostgreSQL service can be used instead by exporting the `PG*` variables.
-* The independent verifier (`verifier/verify.py`, 73 checks) uses Django's test
+* The independent verifier (`verifier/verify.py`, 75 checks) uses Django's test
   client (HTTP layer) + direct SQL on the documented table names
   (`tickets_tenant`, `tickets_assignee`, `tickets_ticket`, `tickets_comment`)
   for oracle values; SQL statement counts come from a Django `execute_wrapper`
@@ -94,7 +94,7 @@ solution, and acceptance criteria / a verifier (see `TASK.md` § 验收标准).
   out of scope.
 * The seed command's default dataset size is part of the contract (checked by
   the `dataset.counts` check); changing it invalidates the comparison.
-* The `verifier/verify.py` "73 checks" number depends on the run: two optional
+* The `verifier/verify.py` "75 checks" number depends on the run: two optional
   checks (`detail.assignee_null`, `list.assignee_null_in_list`) are only
   emitted if a null-assignee ticket exists in the seeded data (it does in the
   canonical seed; the reported total is 73).

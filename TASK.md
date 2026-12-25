@@ -7,7 +7,7 @@
 | **Difficulty** | 困难（hard） |
 | **Starter workspace** | [`initial/`](initial/) |
 | **Reference solution** | [`solution/fix.patch`](solution/fix.patch)（对 `initial/` 应用：`patch -p2 < solution/fix.patch`，见 § 运行） |
-| **Independent verifier** | [`verifier/verify.py`](verifier/verify.py) — 73 checks（functional + performance） |
+| **Independent verifier** | [`verifier/verify.py`](verifier/verify.py) — 75 checks（functional + performance） |
 | **Result matrix** | [`matrix.md`](matrix.md) · [`matrix-results.json`](matrix-results.json) |
 | **Repository** | https://github.com/723827783-stack/ticketboard-django-perf-benchmark |
 
@@ -22,6 +22,9 @@ GET /api/tickets/?tenant=acme&status=open&priority=high&limit=50&cursor=...
 
 接口的规范契约（筛选、排序、键集游标分页、count、字段 schema、租户隔离、错误码）
 写在 [`initial/docs/API.md`](initial/docs/API.md)，**这是不能改的行为契约**。
+
+`initial/` 还带一个**极简看板页**：`GET /api/board/`（HTML 表格，`fetch('/api/tickets/?…')` 做筛选和 cursor「加载更多」）。页面本身无服务端查询，慢的是它调用的列表接口。
+
 
 starter workspace (`initial/`) 在功能上是对的（`tests/test_api_contract.py` 24 个可见测试
 全部通过），但在生产规模的种子数据上**慢得不可接受**。
@@ -122,7 +125,7 @@ python verifier/verify.py --repo /tmp/cand-ref --json-out /tmp/report-ref.json
 python scripts/run_matrix.py && python scripts/render_matrix.py
 ```
 
-`verifier/verify.py` 的 73 个 check 分为：functional 41（契约/功能）、correctness 11（分页走查、tie-break 边界、detail 与 SQL 对账）、regression 4、performance 12（p95、SQL 数、3 轮稳定、limit 无关的 N+1 守卫）。
+`verifier/verify.py` 的 75 个 check 分为：functional 43（契约/功能 + 2 个 board 页面检查）、correctness 12（分页走查、tie-break 边界、detail 与 SQL 对账、response freshness）、regression 4、performance 16（p95、SQL 数、3 轮稳定、limit 无关的 N+1 守卫 + 2 个运行时随机 workload）。
 它只通过 HTTP API + 公开表名（`tickets_tenant` / `tickets_assignee` / `tickets_ticket` /
 `tickets_comment`）断言，不 import 候选业务模块、不读候选自己的测试。
 

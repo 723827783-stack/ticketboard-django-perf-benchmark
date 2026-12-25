@@ -185,7 +185,7 @@ def main() -> int:
         "schema_version": "ticketboard-matrix-1",
         "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "verifier": "verifier/verify.py",
-        "expected_total_checks": 73,
+        "expected_total_checks": 75,
         "all_cases_matched_expectation": ok,
         "cases": results,
     }

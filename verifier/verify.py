@@ -528,6 +528,17 @@ def run_functional_checks(rec: Recorder, client):
     rec.check("unknown.path.404", "regression",
               "unknown /api/ path -> 404", _get_status(client, "/api/definitely-not-a-route/") == 404)
 
+    # ---- minimal board page (the "page + API" link of a full-stack item) -----
+    rb = client.get("/api/board/")
+    rec.check("page.board.200", "functional",
+              "GET /api/board/ renders the TicketBoard HTML page",
+              rb.status_code == 200
+              and str(rb.get("Content-Type", "")).startswith("text/html")
+              and b"<title>TicketBoard" in rb.content)
+    rec.check("page.board.calls_api", "functional",
+              "the board page drives the documented list API (fetch /api/tickets/)",
+              b"/api/tickets/?" in rb.content)
+
     # ---- stats --------------------------------------------------------------
     st = _get_json(client, "/api/stats/")
     rec.check("stats.shape", "functional",

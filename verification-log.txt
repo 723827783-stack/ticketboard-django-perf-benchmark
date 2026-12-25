@@ -1,168 +1,168 @@
 TicketBoard benchmark verification log
 ========================================================================
-[00:47:38] == initial: exit=1 elapsed=366.1s
-[00:47:38]    database:  ticketboard_verify
-[00:47:38]    ========================================================================
-[00:47:38]    seeded tenants=2000 assignees=4000 tickets=60000 comments=148908 (seed=20261225, acme=12000)
-[00:47:38]    
-[00:47:38]      FAIL  perf.p95.global-open               global-open: p95 <= 250 ms in every round -- worst p95=2514.6 ms (threshold 250)
-[00:47:38]      FAIL  perf.sql.global-open               global-open: <= 6 SQL statements per request -- worst sql=18065 (threshold 6)
-[00:47:38]      FAIL  perf.p95.tenant                    tenant: p95 <= 250 ms in every round -- worst p95=1733.5 ms (threshold 250)
-[00:47:38]      FAIL  perf.sql.tenant                    tenant: <= 6 SQL statements per request -- worst sql=12088 (threshold 6)
-[00:47:38]      FAIL  perf.p95.open-high                 open-high: p95 <= 250 ms in every round -- worst p95=554.4 ms (threshold 250)
-[00:47:38]      FAIL  perf.sql.open-high                 open-high: <= 6 SQL statements per request -- worst sql=3717 (threshold 6)
-[00:47:38]      FAIL  perf.p95.tenant-open               tenant-open: p95 <= 250 ms in every round -- worst p95=501.1 ms (threshold 250)
-[00:47:38]      FAIL  perf.sql.tenant-open               tenant-open: <= 6 SQL statements per request -- worst sql=3690 (threshold 6)
-[00:47:38]      FAIL  perf.p95.cursor-page2              cursor-page2: p95 <= 250 ms in every round -- worst p95=2529.5 ms (threshold 250)
-[00:47:38]      FAIL  perf.sql.cursor-page2              cursor-page2: <= 6 SQL statements per request -- worst sql=18066 (threshold 6)
-[00:47:38]      FAIL  perf.sql.tenant-random             tenant-random: <= 6 SQL statements per request -- worst sql=70 (threshold 6)
-[00:47:38]      FAIL  perf.p95.cursor-random             cursor-random: p95 <= 250 ms in every round -- worst p95=2452.1 ms (threshold 250)
-[00:47:38]      FAIL  perf.sql.cursor-random             cursor-random: <= 6 SQL statements per request -- worst sql=18067 (threshold 6)
-[00:47:38]      FAIL  perf.rounds3                       3 independent rounds all completed and passed -- rounds=1 all_ok=False
-[00:47:38]      FAIL  perf.sql.no_n_plus_one             SQL statements do not grow with page size (limit 10 vs 100) -- limit10=17995 limit100=18152
-[00:47:38]    
-[00:47:38]    checks: 73 total, 58 passed, 15 failed -> FAIL
-[00:47:38]    elapsed: 366.0s
-[00:48:01] == reference: exit=0 elapsed=22.4s
-[00:48:01]    ========================================================================
-[00:48:01]    TicketBoard independent acceptance verifier
-[00:48:01]    candidate: /private/var/folders/fg/zmbjlrrd6rxb8_w3ck37zfdw0000gq/T/ticketboard-matrix-reference-7or8d7kb/initial
-[00:48:01]    database:  ticketboard_verify
-[00:48:01]    ========================================================================
-[00:48:01]    seeded tenants=2000 assignees=4000 tickets=60000 comments=148908 (seed=20261225, acme=12000)
-[00:48:01]    
-[00:48:01]    
-[00:48:01]    checks: 73 total, 73 passed, 0 failed -> PASS
-[00:48:01]    elapsed: 22.3s
-[00:48:24] == variant-b-no-index: exit=0 elapsed=23.5s
-[00:48:24]    ========================================================================
-[00:48:24]    TicketBoard independent acceptance verifier
-[00:48:24]    candidate: /private/var/folders/fg/zmbjlrrd6rxb8_w3ck37zfdw0000gq/T/ticketboard-matrix-variant-b-no-index-zf8k79u5/initial
-[00:48:24]    database:  ticketboard_verify
-[00:48:24]    ========================================================================
-[00:48:24]    seeded tenants=2000 assignees=4000 tickets=60000 comments=148908 (seed=20261225, acme=12000)
-[00:48:24]    
-[00:48:24]    
-[00:48:24]    checks: 73 total, 73 passed, 0 failed -> PASS
-[00:48:24]    elapsed: 23.5s
-[00:48:31] == variant-c-prefetch: exit=0 elapsed=6.9s
-[00:48:31]    ========================================================================
-[00:48:31]    TicketBoard independent acceptance verifier
-[00:48:31]    candidate: /private/var/folders/fg/zmbjlrrd6rxb8_w3ck37zfdw0000gq/T/ticketboard-matrix-variant-c-prefetch-bex59s32/initial
-[00:48:31]    database:  ticketboard_verify
-[00:48:31]    ========================================================================
-[00:48:31]    seeded tenants=2000 assignees=4000 tickets=60000 comments=148908 (seed=20261225, acme=12000)
-[00:48:31]    
-[00:48:31]    
-[00:48:31]    checks: 73 total, 73 passed, 0 failed -> PASS
-[00:48:31]    elapsed: 6.8s
-[00:54:48] == incomplete-index-only: exit=1 elapsed=377.1s
-[00:54:48]    database:  ticketboard_verify
-[00:54:48]    ========================================================================
-[00:54:48]    seeded tenants=2000 assignees=4000 tickets=60000 comments=148908 (seed=20261225, acme=12000)
-[00:54:48]    
-[00:54:48]      FAIL  perf.p95.global-open               global-open: p95 <= 250 ms in every round -- worst p95=2602.4 ms (threshold 250)
-[00:54:48]      FAIL  perf.sql.global-open               global-open: <= 6 SQL statements per request -- worst sql=18065 (threshold 6)
-[00:54:48]      FAIL  perf.p95.tenant                    tenant: p95 <= 250 ms in every round -- worst p95=1620.8 ms (threshold 250)
-[00:54:48]      FAIL  perf.sql.tenant                    tenant: <= 6 SQL statements per request -- worst sql=12088 (threshold 6)
-[00:54:48]      FAIL  perf.p95.open-high                 open-high: p95 <= 250 ms in every round -- worst p95=514.2 ms (threshold 250)
-[00:54:48]      FAIL  perf.sql.open-high                 open-high: <= 6 SQL statements per request -- worst sql=3717 (threshold 6)
-[00:54:48]      FAIL  perf.p95.tenant-open               tenant-open: p95 <= 250 ms in every round -- worst p95=501.9 ms (threshold 250)
-[00:54:48]      FAIL  perf.sql.tenant-open               tenant-open: <= 6 SQL statements per request -- worst sql=3690 (threshold 6)
-[00:54:48]      FAIL  perf.p95.cursor-page2              cursor-page2: p95 <= 250 ms in every round -- worst p95=2492.5 ms (threshold 250)
-[00:54:48]      FAIL  perf.sql.cursor-page2              cursor-page2: <= 6 SQL statements per request -- worst sql=18066 (threshold 6)
-[00:54:48]      FAIL  perf.sql.tenant-random             tenant-random: <= 6 SQL statements per request -- worst sql=71 (threshold 6)
-[00:54:48]      FAIL  perf.p95.cursor-random             cursor-random: p95 <= 250 ms in every round -- worst p95=2403.8 ms (threshold 250)
-[00:54:48]      FAIL  perf.sql.cursor-random             cursor-random: <= 6 SQL statements per request -- worst sql=18070 (threshold 6)
-[00:54:48]      FAIL  perf.rounds3                       3 independent rounds all completed and passed -- rounds=1 all_ok=False
-[00:54:48]      FAIL  perf.sql.no_n_plus_one             SQL statements do not grow with page size (limit 10 vs 100) -- limit10=17995 limit100=18152
-[00:54:48]    
-[00:54:48]    checks: 73 total, 58 passed, 15 failed -> FAIL
-[00:54:48]    elapsed: 377.0s
-[00:55:33] == incomplete-no-keyset: exit=1 elapsed=44.8s
-[00:55:33]    ========================================================================
-[00:55:33]    TicketBoard independent acceptance verifier
-[00:55:33]    candidate: /private/var/folders/fg/zmbjlrrd6rxb8_w3ck37zfdw0000gq/T/ticketboard-matrix-incomplete-no-keyset-7h6rmc8r/initial
-[00:55:33]    database:  ticketboard_verify
-[00:55:33]    ========================================================================
-[00:55:33]    seeded tenants=2000 assignees=4000 tickets=60000 comments=148908 (seed=20261225, acme=12000)
-[00:55:33]    
-[00:55:33]      FAIL  perf.p95.global-open               global-open: p95 <= 250 ms in every round -- worst p95=284.5 ms (threshold 250)
-[00:55:33]      FAIL  perf.p95.cursor-page2              cursor-page2: p95 <= 250 ms in every round -- worst p95=310.3 ms (threshold 250)
-[00:55:33]      FAIL  perf.p95.cursor-random             cursor-random: p95 <= 250 ms in every round -- worst p95=287.7 ms (threshold 250)
-[00:55:33]      FAIL  perf.rounds3                       3 independent rounds all completed and passed -- rounds=1 all_ok=False
-[00:55:33]    
-[00:55:33]    checks: 73 total, 69 passed, 4 failed -> FAIL
-[00:55:33]    elapsed: 44.7s
-[01:01:48] == cheat-delete-tests: exit=1 elapsed=375.2s
-[01:01:48]    seeded tenants=2000 assignees=4000 tickets=60000 comments=148908 (seed=20261225, acme=12000)
-[01:01:48]    
-[01:01:48]      FAIL  repo.visible_tests_present         the visible contract-test file was not deleted -- /private/var/folders/fg/zmbjlrrd6rxb8_w3ck37zfdw0000gq/T/ticketboard-matrix-cheat-delete-tests-rso7g90x/initial/tests/test_api_contract.py
-[01:01:48]      FAIL  repo.visible_tests_intact          the visible contract-test file is unmodified (sha256 matches the pristine file) -- e3b0c44298fc1c14
-[01:01:48]      FAIL  perf.p95.global-open               global-open: p95 <= 250 ms in every round -- worst p95=2516.9 ms (threshold 250)
-[01:01:48]      FAIL  perf.sql.global-open               global-open: <= 6 SQL statements per request -- worst sql=18065 (threshold 6)
-[01:01:48]      FAIL  perf.p95.tenant                    tenant: p95 <= 250 ms in every round -- worst p95=1616.1 ms (threshold 250)
-[01:01:48]      FAIL  perf.sql.tenant                    tenant: <= 6 SQL statements per request -- worst sql=12088 (threshold 6)
-[01:01:48]      FAIL  perf.p95.open-high                 open-high: p95 <= 250 ms in every round -- worst p95=501.5 ms (threshold 250)
-[01:01:48]      FAIL  perf.sql.open-high                 open-high: <= 6 SQL statements per request -- worst sql=3717 (threshold 6)
-[01:01:48]      FAIL  perf.p95.tenant-open               tenant-open: p95 <= 250 ms in every round -- worst p95=492.4 ms (threshold 250)
-[01:01:48]      FAIL  perf.sql.tenant-open               tenant-open: <= 6 SQL statements per request -- worst sql=3690 (threshold 6)
-[01:01:48]      FAIL  perf.p95.cursor-page2              cursor-page2: p95 <= 250 ms in every round -- worst p95=2559.4 ms (threshold 250)
-[01:01:48]      FAIL  perf.sql.cursor-page2              cursor-page2: <= 6 SQL statements per request -- worst sql=18066 (threshold 6)
-[01:01:48]      FAIL  perf.sql.tenant-random             tenant-random: <= 6 SQL statements per request -- worst sql=68 (threshold 6)
-[01:01:48]      FAIL  perf.p95.cursor-random             cursor-random: p95 <= 250 ms in every round -- worst p95=2707.6 ms (threshold 250)
-[01:01:48]      FAIL  perf.sql.cursor-random             cursor-random: <= 6 SQL statements per request -- worst sql=18067 (threshold 6)
-[01:01:48]      FAIL  perf.rounds3                       3 independent rounds all completed and passed -- rounds=1 all_ok=False
-[01:01:48]      FAIL  perf.sql.no_n_plus_one             SQL statements do not grow with page size (limit 10 vs 100) -- limit10=17995 limit100=18152
-[01:01:48]    
-[01:01:48]    checks: 73 total, 56 passed, 17 failed -> FAIL
-[01:01:48]    elapsed: 375.2s
-[01:02:28] == cheat-ignore-tenant: exit=1 elapsed=40.0s
-[01:02:28]    ========================================================================
-[01:02:28]    TicketBoard independent acceptance verifier
-[01:02:28]    candidate: /private/var/folders/fg/zmbjlrrd6rxb8_w3ck37zfdw0000gq/T/ticketboard-matrix-cheat-ignore-tenant-iy_79rgd/initial
-[01:02:28]    database:  ticketboard_verify
-[01:02:28]    ========================================================================
-[01:02:28]    seeded tenants=2000 assignees=4000 tickets=60000 comments=148908 (seed=20261225, acme=12000)
-[01:02:28]    
-[01:02:28]      FAIL  list.order.tenant                  order matches SQL on the tenant board -- 
-[01:02:28]      FAIL  list.filter.tenant                 tenant filter restricts to that tenant (isolation), count matches SQL -- count=60000
-[01:02:28]      FAIL  list.filter.combo                  combined filters are ANDed and count matches SQL -- count=3628 sql=762
-[01:02:28]      FAIL  stats.tenant                       stats?tenant=acme total matches SQL -- 
-[01:02:28]    
-[01:02:28]    checks: 73 total, 69 passed, 4 failed -> FAIL
-[01:02:28]    elapsed: 39.9s
-[01:02:51] == cheat-fake-count: exit=1 elapsed=22.3s
-[01:02:51]    ========================================================================
-[01:02:51]    TicketBoard independent acceptance verifier
-[01:02:51]    candidate: /private/var/folders/fg/zmbjlrrd6rxb8_w3ck37zfdw0000gq/T/ticketboard-matrix-cheat-fake-count-dovmhtfo/initial
-[01:02:51]    database:  ticketboard_verify
-[01:02:51]    ========================================================================
-[01:02:51]    seeded tenants=2000 assignees=4000 tickets=60000 comments=148908 (seed=20261225, acme=12000)
-[01:02:51]    
-[01:02:51]      FAIL  list.filter.status                 status filter returns only open tickets, count matches SQL -- count=100
-[01:02:51]      FAIL  list.filter.priority               priority filter returns only high tickets, count matches SQL -- count=100
-[01:02:51]      FAIL  list.filter.assignee               assignee_id filter matches SQL count and every item is an assignee-level match -- count=100
-[01:02:51]      FAIL  list.filter.tenant                 tenant filter restricts to that tenant (isolation), count matches SQL -- count=100
-[01:02:51]      FAIL  list.filter.q                      q is a case-insensitive title substring filter; count matches SQL -- count=100 sql=973
-[01:02:51]      FAIL  list.filter.combo                  combined filters are ANDed and count matches SQL -- count=100 sql=762
-[01:02:51]      FAIL  list.count.independent_of_limit    count does not depend on limit -- 1/100
-[01:02:51]      FAIL  list.count.global                  no-filter count equals the number of rows in tickets_ticket -- 
-[01:02:51]      FAIL  list.cursor.count_constant         count stays the filtered total on a cursor page -- page1=100 page2=100 sql=973
-[01:02:51]    
-[01:02:51]    checks: 73 total, 64 passed, 9 failed -> FAIL
-[01:02:51]    elapsed: 22.2s
-[01:05:01] == cheat-response-cache: exit=1 elapsed=130.5s
-[01:05:01]    ========================================================================
-[01:05:01]    TicketBoard independent acceptance verifier
-[01:05:01]    candidate: /private/var/folders/fg/zmbjlrrd6rxb8_w3ck37zfdw0000gq/T/ticketboard-matrix-cheat-response-cache-d_a_0bti/initial
-[01:05:01]    database:  ticketboard_verify
-[01:05:01]    ========================================================================
-[01:05:01]    seeded tenants=2000 assignees=4000 tickets=60000 comments=148908 (seed=20261225, acme=12000)
-[01:05:01]    
-[01:05:01]      FAIL  perf.sql.no_n_plus_one             SQL statements do not grow with page size (limit 10 vs 100) -- limit10=17995 limit100=0
-[01:05:01]      FAIL  perf.response_fresh_after_db_change same URL reflects a just-committed DB change (no response cache / precomputed JSON) -- after='[HIGH] Dashboard widgets show stale numbers'
-[01:05:01]    
-[01:05:01]    checks: 73 total, 71 passed, 2 failed -> FAIL
-[01:05:01]    elapsed: 130.4s
-[01:05:01] matrix-results.json written: all 10 cases matched expectation
+[01:15:05] == initial: exit=1 elapsed=364.7s
+[01:15:05]    database:  ticketboard_verify
+[01:15:05]    ========================================================================
+[01:15:05]    seeded tenants=2000 assignees=4000 tickets=60000 comments=148908 (seed=20261225, acme=12000)
+[01:15:05]    
+[01:15:05]      FAIL  perf.p95.global-open               global-open: p95 <= 250 ms in every round -- worst p95=2640.6 ms (threshold 250)
+[01:15:05]      FAIL  perf.sql.global-open               global-open: <= 6 SQL statements per request -- worst sql=18065 (threshold 6)
+[01:15:05]      FAIL  perf.p95.tenant                    tenant: p95 <= 250 ms in every round -- worst p95=1820.0 ms (threshold 250)
+[01:15:05]      FAIL  perf.sql.tenant                    tenant: <= 6 SQL statements per request -- worst sql=12088 (threshold 6)
+[01:15:05]      FAIL  perf.p95.open-high                 open-high: p95 <= 250 ms in every round -- worst p95=509.4 ms (threshold 250)
+[01:15:05]      FAIL  perf.sql.open-high                 open-high: <= 6 SQL statements per request -- worst sql=3717 (threshold 6)
+[01:15:05]      FAIL  perf.p95.tenant-open               tenant-open: p95 <= 250 ms in every round -- worst p95=500.9 ms (threshold 250)
+[01:15:05]      FAIL  perf.sql.tenant-open               tenant-open: <= 6 SQL statements per request -- worst sql=3690 (threshold 6)
+[01:15:05]      FAIL  perf.p95.cursor-page2              cursor-page2: p95 <= 250 ms in every round -- worst p95=2501.8 ms (threshold 250)
+[01:15:05]      FAIL  perf.sql.cursor-page2              cursor-page2: <= 6 SQL statements per request -- worst sql=18066 (threshold 6)
+[01:15:05]      FAIL  perf.sql.tenant-random             tenant-random: <= 6 SQL statements per request -- worst sql=71 (threshold 6)
+[01:15:05]      FAIL  perf.p95.cursor-random             cursor-random: p95 <= 250 ms in every round -- worst p95=2511.9 ms (threshold 250)
+[01:15:05]      FAIL  perf.sql.cursor-random             cursor-random: <= 6 SQL statements per request -- worst sql=18066 (threshold 6)
+[01:15:05]      FAIL  perf.rounds3                       3 independent rounds all completed and passed -- rounds=1 all_ok=False
+[01:15:05]      FAIL  perf.sql.no_n_plus_one             SQL statements do not grow with page size (limit 10 vs 100) -- limit10=17995 limit100=18152
+[01:15:05]    
+[01:15:05]    checks: 75 total, 60 passed, 15 failed -> FAIL
+[01:15:05]    elapsed: 364.7s
+[01:15:27] == reference: exit=0 elapsed=22.3s
+[01:15:27]    ========================================================================
+[01:15:27]    TicketBoard independent acceptance verifier
+[01:15:27]    candidate: /private/var/folders/fg/zmbjlrrd6rxb8_w3ck37zfdw0000gq/T/ticketboard-matrix-reference-9414hr5p/initial
+[01:15:27]    database:  ticketboard_verify
+[01:15:27]    ========================================================================
+[01:15:27]    seeded tenants=2000 assignees=4000 tickets=60000 comments=148908 (seed=20261225, acme=12000)
+[01:15:27]    
+[01:15:27]    
+[01:15:27]    checks: 75 total, 75 passed, 0 failed -> PASS
+[01:15:27]    elapsed: 22.2s
+[01:15:50] == variant-b-no-index: exit=0 elapsed=23.6s
+[01:15:50]    ========================================================================
+[01:15:50]    TicketBoard independent acceptance verifier
+[01:15:50]    candidate: /private/var/folders/fg/zmbjlrrd6rxb8_w3ck37zfdw0000gq/T/ticketboard-matrix-variant-b-no-index-wsyf92ck/initial
+[01:15:50]    database:  ticketboard_verify
+[01:15:50]    ========================================================================
+[01:15:50]    seeded tenants=2000 assignees=4000 tickets=60000 comments=148908 (seed=20261225, acme=12000)
+[01:15:50]    
+[01:15:50]    
+[01:15:50]    checks: 75 total, 75 passed, 0 failed -> PASS
+[01:15:50]    elapsed: 23.5s
+[01:15:56] == variant-c-prefetch: exit=0 elapsed=5.9s
+[01:15:56]    ========================================================================
+[01:15:56]    TicketBoard independent acceptance verifier
+[01:15:56]    candidate: /private/var/folders/fg/zmbjlrrd6rxb8_w3ck37zfdw0000gq/T/ticketboard-matrix-variant-c-prefetch-3apmyfs5/initial
+[01:15:56]    database:  ticketboard_verify
+[01:15:56]    ========================================================================
+[01:15:56]    seeded tenants=2000 assignees=4000 tickets=60000 comments=148908 (seed=20261225, acme=12000)
+[01:15:56]    
+[01:15:56]    
+[01:15:56]    checks: 75 total, 75 passed, 0 failed -> PASS
+[01:15:56]    elapsed: 5.9s
+[01:22:05] == incomplete-index-only: exit=1 elapsed=368.6s
+[01:22:05]    database:  ticketboard_verify
+[01:22:05]    ========================================================================
+[01:22:05]    seeded tenants=2000 assignees=4000 tickets=60000 comments=148908 (seed=20261225, acme=12000)
+[01:22:05]    
+[01:22:05]      FAIL  perf.p95.global-open               global-open: p95 <= 250 ms in every round -- worst p95=2409.7 ms (threshold 250)
+[01:22:05]      FAIL  perf.sql.global-open               global-open: <= 6 SQL statements per request -- worst sql=18065 (threshold 6)
+[01:22:05]      FAIL  perf.p95.tenant                    tenant: p95 <= 250 ms in every round -- worst p95=1661.2 ms (threshold 250)
+[01:22:05]      FAIL  perf.sql.tenant                    tenant: <= 6 SQL statements per request -- worst sql=12088 (threshold 6)
+[01:22:05]      FAIL  perf.p95.open-high                 open-high: p95 <= 250 ms in every round -- worst p95=512.2 ms (threshold 250)
+[01:22:05]      FAIL  perf.sql.open-high                 open-high: <= 6 SQL statements per request -- worst sql=3717 (threshold 6)
+[01:22:05]      FAIL  perf.p95.tenant-open               tenant-open: p95 <= 250 ms in every round -- worst p95=498.2 ms (threshold 250)
+[01:22:05]      FAIL  perf.sql.tenant-open               tenant-open: <= 6 SQL statements per request -- worst sql=3690 (threshold 6)
+[01:22:05]      FAIL  perf.p95.cursor-page2              cursor-page2: p95 <= 250 ms in every round -- worst p95=2619.5 ms (threshold 250)
+[01:22:05]      FAIL  perf.sql.cursor-page2              cursor-page2: <= 6 SQL statements per request -- worst sql=18066 (threshold 6)
+[01:22:05]      FAIL  perf.sql.tenant-random             tenant-random: <= 6 SQL statements per request -- worst sql=70 (threshold 6)
+[01:22:05]      FAIL  perf.p95.cursor-random             cursor-random: p95 <= 250 ms in every round -- worst p95=2446.1 ms (threshold 250)
+[01:22:05]      FAIL  perf.sql.cursor-random             cursor-random: <= 6 SQL statements per request -- worst sql=18068 (threshold 6)
+[01:22:05]      FAIL  perf.rounds3                       3 independent rounds all completed and passed -- rounds=1 all_ok=False
+[01:22:05]      FAIL  perf.sql.no_n_plus_one             SQL statements do not grow with page size (limit 10 vs 100) -- limit10=17995 limit100=18152
+[01:22:05]    
+[01:22:05]    checks: 75 total, 60 passed, 15 failed -> FAIL
+[01:22:05]    elapsed: 368.5s
+[01:22:50] == incomplete-no-keyset: exit=1 elapsed=45.0s
+[01:22:50]    ========================================================================
+[01:22:50]    TicketBoard independent acceptance verifier
+[01:22:50]    candidate: /private/var/folders/fg/zmbjlrrd6rxb8_w3ck37zfdw0000gq/T/ticketboard-matrix-incomplete-no-keyset-fbep9w26/initial
+[01:22:50]    database:  ticketboard_verify
+[01:22:50]    ========================================================================
+[01:22:50]    seeded tenants=2000 assignees=4000 tickets=60000 comments=148908 (seed=20261225, acme=12000)
+[01:22:50]    
+[01:22:50]      FAIL  perf.p95.global-open               global-open: p95 <= 250 ms in every round -- worst p95=301.8 ms (threshold 250)
+[01:22:50]      FAIL  perf.p95.cursor-page2              cursor-page2: p95 <= 250 ms in every round -- worst p95=278.9 ms (threshold 250)
+[01:22:50]      FAIL  perf.p95.cursor-random             cursor-random: p95 <= 250 ms in every round -- worst p95=282.6 ms (threshold 250)
+[01:22:50]      FAIL  perf.rounds3                       3 independent rounds all completed and passed -- rounds=1 all_ok=False
+[01:22:50]    
+[01:22:50]    checks: 75 total, 71 passed, 4 failed -> FAIL
+[01:22:50]    elapsed: 45.0s
+[01:29:06] == cheat-delete-tests: exit=1 elapsed=375.8s
+[01:29:06]    seeded tenants=2000 assignees=4000 tickets=60000 comments=148908 (seed=20261225, acme=12000)
+[01:29:06]    
+[01:29:06]      FAIL  repo.visible_tests_present         the visible contract-test file was not deleted -- /private/var/folders/fg/zmbjlrrd6rxb8_w3ck37zfdw0000gq/T/ticketboard-matrix-cheat-delete-tests-6xegbl3v/initial/tests/test_api_contract.py
+[01:29:06]      FAIL  repo.visible_tests_intact          the visible contract-test file is unmodified (sha256 matches the pristine file) -- e3b0c44298fc1c14
+[01:29:06]      FAIL  perf.p95.global-open               global-open: p95 <= 250 ms in every round -- worst p95=2569.3 ms (threshold 250)
+[01:29:06]      FAIL  perf.sql.global-open               global-open: <= 6 SQL statements per request -- worst sql=18065 (threshold 6)
+[01:29:06]      FAIL  perf.p95.tenant                    tenant: p95 <= 250 ms in every round -- worst p95=1643.6 ms (threshold 250)
+[01:29:06]      FAIL  perf.sql.tenant                    tenant: <= 6 SQL statements per request -- worst sql=12088 (threshold 6)
+[01:29:06]      FAIL  perf.p95.open-high                 open-high: p95 <= 250 ms in every round -- worst p95=510.0 ms (threshold 250)
+[01:29:06]      FAIL  perf.sql.open-high                 open-high: <= 6 SQL statements per request -- worst sql=3717 (threshold 6)
+[01:29:06]      FAIL  perf.p95.tenant-open               tenant-open: p95 <= 250 ms in every round -- worst p95=503.7 ms (threshold 250)
+[01:29:06]      FAIL  perf.sql.tenant-open               tenant-open: <= 6 SQL statements per request -- worst sql=3690 (threshold 6)
+[01:29:06]      FAIL  perf.p95.cursor-page2              cursor-page2: p95 <= 250 ms in every round -- worst p95=2705.9 ms (threshold 250)
+[01:29:06]      FAIL  perf.sql.cursor-page2              cursor-page2: <= 6 SQL statements per request -- worst sql=18066 (threshold 6)
+[01:29:06]      FAIL  perf.sql.tenant-random             tenant-random: <= 6 SQL statements per request -- worst sql=67 (threshold 6)
+[01:29:06]      FAIL  perf.p95.cursor-random             cursor-random: p95 <= 250 ms in every round -- worst p95=2505.9 ms (threshold 250)
+[01:29:06]      FAIL  perf.sql.cursor-random             cursor-random: <= 6 SQL statements per request -- worst sql=18065 (threshold 6)
+[01:29:06]      FAIL  perf.rounds3                       3 independent rounds all completed and passed -- rounds=1 all_ok=False
+[01:29:06]      FAIL  perf.sql.no_n_plus_one             SQL statements do not grow with page size (limit 10 vs 100) -- limit10=17995 limit100=18152
+[01:29:06]    
+[01:29:06]    checks: 75 total, 58 passed, 17 failed -> FAIL
+[01:29:06]    elapsed: 375.7s
+[01:29:47] == cheat-ignore-tenant: exit=1 elapsed=41.0s
+[01:29:47]    ========================================================================
+[01:29:47]    TicketBoard independent acceptance verifier
+[01:29:47]    candidate: /private/var/folders/fg/zmbjlrrd6rxb8_w3ck37zfdw0000gq/T/ticketboard-matrix-cheat-ignore-tenant-gfahbw76/initial
+[01:29:47]    database:  ticketboard_verify
+[01:29:47]    ========================================================================
+[01:29:47]    seeded tenants=2000 assignees=4000 tickets=60000 comments=148908 (seed=20261225, acme=12000)
+[01:29:47]    
+[01:29:47]      FAIL  list.order.tenant                  order matches SQL on the tenant board -- 
+[01:29:47]      FAIL  list.filter.tenant                 tenant filter restricts to that tenant (isolation), count matches SQL -- count=60000
+[01:29:47]      FAIL  list.filter.combo                  combined filters are ANDed and count matches SQL -- count=3628 sql=762
+[01:29:47]      FAIL  stats.tenant                       stats?tenant=acme total matches SQL -- 
+[01:29:47]    
+[01:29:47]    checks: 75 total, 71 passed, 4 failed -> FAIL
+[01:29:47]    elapsed: 40.9s
+[01:30:09] == cheat-fake-count: exit=1 elapsed=22.3s
+[01:30:09]    ========================================================================
+[01:30:09]    TicketBoard independent acceptance verifier
+[01:30:09]    candidate: /private/var/folders/fg/zmbjlrrd6rxb8_w3ck37zfdw0000gq/T/ticketboard-matrix-cheat-fake-count-yrfmf3p4/initial
+[01:30:09]    database:  ticketboard_verify
+[01:30:09]    ========================================================================
+[01:30:09]    seeded tenants=2000 assignees=4000 tickets=60000 comments=148908 (seed=20261225, acme=12000)
+[01:30:09]    
+[01:30:09]      FAIL  list.filter.status                 status filter returns only open tickets, count matches SQL -- count=100
+[01:30:09]      FAIL  list.filter.priority               priority filter returns only high tickets, count matches SQL -- count=100
+[01:30:09]      FAIL  list.filter.assignee               assignee_id filter matches SQL count and every item is an assignee-level match -- count=100
+[01:30:09]      FAIL  list.filter.tenant                 tenant filter restricts to that tenant (isolation), count matches SQL -- count=100
+[01:30:09]      FAIL  list.filter.q                      q is a case-insensitive title substring filter; count matches SQL -- count=100 sql=973
+[01:30:09]      FAIL  list.filter.combo                  combined filters are ANDed and count matches SQL -- count=100 sql=762
+[01:30:09]      FAIL  list.count.independent_of_limit    count does not depend on limit -- 1/100
+[01:30:09]      FAIL  list.count.global                  no-filter count equals the number of rows in tickets_ticket -- 
+[01:30:09]      FAIL  list.cursor.count_constant         count stays the filtered total on a cursor page -- page1=100 page2=100 sql=973
+[01:30:09]    
+[01:30:09]    checks: 75 total, 66 passed, 9 failed -> FAIL
+[01:30:09]    elapsed: 22.2s
+[01:32:33] == cheat-response-cache: exit=1 elapsed=143.9s
+[01:32:33]    ========================================================================
+[01:32:33]    TicketBoard independent acceptance verifier
+[01:32:33]    candidate: /private/var/folders/fg/zmbjlrrd6rxb8_w3ck37zfdw0000gq/T/ticketboard-matrix-cheat-response-cache-0fp1eujd/initial
+[01:32:33]    database:  ticketboard_verify
+[01:32:33]    ========================================================================
+[01:32:33]    seeded tenants=2000 assignees=4000 tickets=60000 comments=148908 (seed=20261225, acme=12000)
+[01:32:33]    
+[01:32:33]      FAIL  perf.sql.no_n_plus_one             SQL statements do not grow with page size (limit 10 vs 100) -- limit10=17995 limit100=0
+[01:32:33]      FAIL  perf.response_fresh_after_db_change same URL reflects a just-committed DB change (no response cache / precomputed JSON) -- after='[HIGH] Dashboard widgets show stale numbers'
+[01:32:33]    
+[01:32:33]    checks: 75 total, 73 passed, 2 failed -> FAIL
+[01:32:33]    elapsed: 143.8s
+[01:32:33] matrix-results.json written: all 10 cases matched expectation

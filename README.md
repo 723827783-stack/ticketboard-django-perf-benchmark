@@ -13,7 +13,7 @@ Mit licence, 100 % synthetic data.
 | Starter workspace (buggy/slow baseline, Django 5.2 + PostgreSQL 16) | [`initial/`](initial/) |
 | Normative HTTP contract (behaviour that must not change) | [`initial/docs/API.md`](initial/docs/API.md) |
 | Reference solution patch (applies to `initial/`) | [`solution/fix.patch`](solution/fix.patch) |
-| Independent acceptance verifier — 73 checks, black-box HTTP + SQL | [`verifier/verify.py`](verifier/verify.py) · [`verifier/verify_perf.py`](verifier/verify_perf.py) |
+| Independent acceptance verifier — 75 checks, black-box HTTP + SQL | [`verifier/verify.py`](verifier/verify.py) · [`verifier/verify_perf.py`](verifier/verify_perf.py) |
 | Pass/fail result matrix | [`matrix.md`](matrix.md) · [`matrix-results.json`](matrix-results.json) |
 | Raw per-case reports / run log | [`verification-artifacts/`](verification-artifacts/) · [`verification-log.txt`](verification-log.txt) |
 | Alternate solutions, incomplete and cheating variants | [`variants/`](variants/) |

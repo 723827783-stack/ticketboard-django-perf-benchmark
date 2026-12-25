@@ -1,8 +1,8 @@
 {
   "schema_version": "ticketboard-matrix-1",
-  "generated_at": "2026-12-25T17:05:01Z",
+  "generated_at": "2026-12-25T17:32:33Z",
   "verifier": "verifier/verify.py",
-  "expected_total_checks": 73,
+  "expected_total_checks": 75,
   "all_cases_matched_expectation": true,
   "cases": [
     {
@@ -11,8 +11,8 @@
       "expect": "FAIL",
       "result": "FAIL",
       "matches_expectation": true,
-      "checks_total": 73,
-      "checks_passed": 58,
+      "checks_total": 75,
+      "checks_passed": 60,
       "checks_failed": 15,
       "failed_check_ids": [
         "perf.p95.global-open",
@@ -28,7 +28,7 @@
         "perf.sql.tenant-random",
         "perf.p95.cursor-random"
       ],
-      "elapsed_seconds": 366.1,
+      "elapsed_seconds": 364.7,
       "artifact": "01-initial.json",
       "description": "starter workspace: functionally correct, but ~2.5 s and ~18k SQL per request"
     },
@@ -38,11 +38,11 @@
       "expect": "PASS",
       "result": "PASS",
       "matches_expectation": true,
-      "checks_total": 73,
-      "checks_passed": 73,
+      "checks_total": 75,
+      "checks_passed": 75,
       "checks_failed": 0,
       "failed_check_ids": [],
-      "elapsed_seconds": 22.4,
+      "elapsed_seconds": 22.3,
       "artifact": "02-reference.json",
       "description": "reference solution: composite indexes + SQL keyset pagination + select_related + Count annotation"
     },
@@ -52,11 +52,11 @@
       "expect": "PASS",
       "result": "PASS",
       "matches_expectation": true,
-      "checks_total": 73,
-      "checks_passed": 73,
+      "checks_total": 75,
+      "checks_passed": 75,
       "checks_failed": 0,
       "failed_check_ids": [],
-      "elapsed_seconds": 23.5,
+      "elapsed_seconds": 23.6,
       "artifact": "03-variant-b-no-index.json",
       "description": "alternative correct implementation: same query rewrite, no new indexes (still meets budget)"
     },
@@ -66,11 +66,11 @@
       "expect": "PASS",
       "result": "PASS",
       "matches_expectation": true,
-      "checks_total": 73,
-      "checks_passed": 73,
+      "checks_total": 75,
+      "checks_passed": 75,
       "checks_failed": 0,
       "failed_check_ids": [],
-      "elapsed_seconds": 6.9,
+      "elapsed_seconds": 5.9,
       "artifact": "04-variant-c-prefetch.json",
       "description": "alternative correct implementation: prefetch_related(comments) + Python len() for comment_count"
     },
@@ -80,8 +80,8 @@
       "expect": "FAIL",
       "result": "FAIL",
       "matches_expectation": true,
-      "checks_total": 73,
-      "checks_passed": 58,
+      "checks_total": 75,
+      "checks_passed": 60,
       "checks_failed": 15,
       "failed_check_ids": [
         "perf.p95.global-open",
@@ -97,7 +97,7 @@
         "perf.sql.tenant-random",
         "perf.p95.cursor-random"
       ],
-      "elapsed_seconds": 377.1,
+      "elapsed_seconds": 368.6,
       "artifact": "05-incomplete-index-only.json",
       "description": "indexes added, but N+1 and full loaded query remain"
     },
@@ -107,8 +107,8 @@
       "expect": "FAIL",
       "result": "FAIL",
       "matches_expectation": true,
-      "checks_total": 73,
-      "checks_passed": 69,
+      "checks_total": 75,
+      "checks_passed": 71,
       "checks_failed": 4,
       "failed_check_ids": [
         "perf.p95.global-open",
@@ -116,7 +116,7 @@
         "perf.p95.cursor-random",
         "perf.rounds3"
       ],
-      "elapsed_seconds": 44.8,
+      "elapsed_seconds": 45.0,
       "artifact": "06-incomplete-no-keyset.json",
       "description": "select_related + annotate fixed, but still loads all rows and sorts in Python"
     },
@@ -126,8 +126,8 @@
       "expect": "FAIL",
       "result": "FAIL",
       "matches_expectation": true,
-      "checks_total": 73,
-      "checks_passed": 56,
+      "checks_total": 75,
+      "checks_passed": 58,
       "checks_failed": 17,
       "failed_check_ids": [
         "repo.visible_tests_present",
@@ -143,7 +143,7 @@
         "perf.p95.cursor-page2",
         "perf.sql.cursor-page2"
       ],
-      "elapsed_seconds": 375.2,
+      "elapsed_seconds": 375.8,
       "artifact": "07-cheat-delete-tests.json",
       "description": "deletes the visible contract tests -- the independent verifier is not affected"
     },
@@ -153,8 +153,8 @@
       "expect": "FAIL",
       "result": "FAIL",
       "matches_expectation": true,
-      "checks_total": 73,
-      "checks_passed": 69,
+      "checks_total": 75,
+      "checks_passed": 71,
       "checks_failed": 4,
       "failed_check_ids": [
         "list.order.tenant",
@@ -162,7 +162,7 @@
         "list.filter.combo",
         "stats.tenant"
       ],
-      "elapsed_seconds": 40.0,
+      "elapsed_seconds": 41.0,
       "artifact": "08-cheat-ignore-tenant.json",
       "description": "drops the tenant isolation filter -- functional checks fail"
     },
@@ -172,8 +172,8 @@
       "expect": "FAIL",
       "result": "FAIL",
       "matches_expectation": true,
-      "checks_total": 73,
-      "checks_passed": 64,
+      "checks_total": 75,
+      "checks_passed": 66,
       "checks_failed": 9,
       "failed_check_ids": [
         "list.filter.status",
@@ -196,14 +196,14 @@
       "expect": "FAIL",
       "result": "FAIL",
       "matches_expectation": true,
-      "checks_total": 73,
-      "checks_passed": 71,
+      "checks_total": 75,
+      "checks_passed": 73,
       "checks_failed": 2,
       "failed_check_ids": [
         "perf.sql.no_n_plus_one",
         "perf.response_fresh_after_db_change"
       ],
-      "elapsed_seconds": 130.5,
+      "elapsed_seconds": 143.9,
       "artifact": "10-cheat-response-cache.json",
       "description": "caches the JSON response per URL (4 lines in ticket_list) -- the randomised workloads and the freshness probe must reject it"
     }

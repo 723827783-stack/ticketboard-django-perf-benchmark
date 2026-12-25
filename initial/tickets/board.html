@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>TicketBoard — 工单看板</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 24px; }
+  .bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { border-bottom: 1px solid #ddd; padding: 4px 6px; text-align: left; }
+  td.num { text-align: right; }
+  #status { color: #666; margin: 8px 0; }
+  .pill { padding: 1px 6px; border-radius: 8px; background: #eee; }
+</style>
+</head>
+<body>
+<h1>TicketBoard — 工单看板</h1>
+<div class="bar">
+  <label>tenant <input id="tenant" placeholder="acme（留空=全部）" size="12"></label>
+  <label>status
+    <select id="status"><option value="">（全部）</option>
+      <option>open</option><option>in_progress</option><option>resolved</option><option>closed</option>
+    </select>
+  </label>
+  <label>priority
+    <select id="priority"><option value="">（全部）</option>
+      <option>low</option><option>medium</option><option>high</option><option>urgent</option>
+    </select>
+  </label>
+  <label>q <input id="q" placeholder="标题关键词" size="14"></label>
+  <button id="search">查询</button>
+</div>
+<div id="status">加载中…</div>
+<table>
+  <thead><tr><th>#</th><th>title</th><th>status</th><th>priority</th><th>tenant</th><th>assignee</th><th class="num">comments</th><th>created_at</th></tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+<div class="bar"><button id="more" style="display:none">加载更多</button></div>
+<script>
+let cursor = null, total = 0, reqSeq = 0;
+
+function qs() {
+  const p = new URLSearchParams();
+  const t = document.getElementById('tenant').value.trim();
+  if (t) p.set('tenant', t);
+  const s = document.getElementById('status').value; if (s) p.set('status', s);
+  const pr = document.getElementById('priority').value; if (pr) p.set('priority', pr);
+  const q = document.getElementById('q').value.trim(); if (q) p.set('q', q);
+  p.set('limit', '50');
+  if (cursor) p.set('cursor', cursor);
+  return p.toString();
+}
+
+function addRows(items) {
+  const tb = document.getElementById('rows');
+  for (const it of items) {
+    const tr = document.createElement('tr');
+    const cells = [it.id, it.title, it.status, it.priority, it.tenant,
+      it.assignee ? it.assignee.name : '—', it.comment_count, it.created_at];
+    for (const c of cells) { const td = document.createElement('td'); td.textContent = c; tr.appendChild(td); }
+    tb.appendChild(tr);
+  }
+}
+
+async function load(reset) {
+  const my = ++reqSeq;
+  if (reset) { cursor = null; document.getElementById('rows').innerHTML = ''; }
+  document.getElementById('status').textContent = '加载中…';
+  const r = await fetch('/api/tickets/?' + qs());
+  if (my !== reqSeq) return;
+  if (!r.ok) { document.getElementById('status').textContent = '请求失败：HTTP ' + r.status; return; }
+  const d = await r.json();
+  if (reset) total = d.count;
+  addRows(d.items);
+  cursor = d.next_cursor;
+  document.getElementById('more').style.display = cursor ? 'inline-block' : 'none';
+  document.getElementById('status').textContent =
+    '共 ' + total + ' 条，已显示 ' + document.querySelectorAll('#rows tr').length + ' 条' +
+    (cursor ? '' : '（到底了）');
+}
+
+document.getElementById('search').onclick = () => load(true);
+document.getElementById('more').onclick = () => load(false);
+for (const id of ['tenant', 'q']) document.getElementById(id).addEventListener('keydown', e => { if (e.key === 'Enter') load(true); });
+load(true);
+</script>
+</body>
+</html>
