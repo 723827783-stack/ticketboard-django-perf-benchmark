@@ -88,7 +88,7 @@ solution, and acceptance criteria / a verifier (see `TASK.md` § 验收标准).
 ## 5. Known limitations
 
 * p95 is hardware-dependent; acceptance is based on the fixed workload,
-  same machine/process, with the recorded margins (reference p95 16.5–58.3 ms (worst 58.3) vs a
+  same machine/process, with the recorded margins (reference p95 16.5–61.4 ms (worst 61.4) vs a
   250 ms budget; the starter is ~10–20× over budget).
 * Only the read path is benchmarked; concurrent writes and authentication are
   out of scope.

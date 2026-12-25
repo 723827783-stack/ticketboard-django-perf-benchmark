@@ -18,13 +18,19 @@
     ],
     "reason": "source-manifest.json is the manifest itself; verification-log.txt, verification-artifacts/*.json and matrix-results.json are generated evidence reproducible via scripts/run_matrix.py; .git/.venv*/.pgdata/.scratch/__pycache__ are local environment artefacts."
   },
-  "file_count": 48,
-  "total_bytes": 186045,
+  "file_count": 49,
+  "total_bytes": 192587,
   "files": [
     {
       "path": ".gitignore",
       "sha256": "7f41d3fba91e61e2ef22ab7a154035a33c5f68f2a65fd95193d9492ea724a0cf",
       "size": 69,
+      "role": "docs"
+    },
+    {
+      "path": "BUYER_START_HERE.md",
+      "sha256": "3d7bf10fd328f96c7ae1ee6ddcbfe1b1daf8dd7de0da23f1f43d6fa52c85df8f",
+      "size": 6258,
       "role": "docs"
     },
     {
@@ -41,13 +47,13 @@
     },
     {
       "path": "README.md",
-      "sha256": "81ff916604f64ad5d3e91eb099da106430f0f7c77e5e74b10ad0119da8209f99",
+      "sha256": "f9fa378850a5ac3158a55181eb347940748374d93b3f73fa4be159a38e8d2306",
       "size": 3964,
       "role": "docs"
     },
     {
       "path": "TASK.md",
-      "sha256": "a00e9d75c781760b8024ce54205d1d345d17830421b3eda0dbe38284e529d356",
+      "sha256": "17ea764284ce4b30a8644c62ff9a22a964721d1d8255a07d95293c5e2d24fe29",
       "size": 8513,
       "role": "docs"
     },
@@ -197,7 +203,7 @@
     },
     {
       "path": "justification.md",
-      "sha256": "b941d0212618b61f0b0f9a3c9db819af28614a0327051e7f5c1abb63f8005c7d",
+      "sha256": "d30113a7c7db7e2fcc48753ee290c8bdabb7d55225ec3f9ab2862650dcbcc148",
       "size": 6149,
       "role": "docs"
     },
@@ -209,8 +215,8 @@
     },
     {
       "path": "reviews/HARDENING_2026-12-26.md",
-      "sha256": "52324c83f18193cbac70431e62998c93fd87204e1d09e96a93951c58acba0196",
-      "size": 2810,
+      "sha256": "fab50afeea47dff68fe0cb035e10e0dc04b22a85dda7d58f9091ec6b47a6785a",
+      "size": 3094,
       "role": "docs"
     },
     {

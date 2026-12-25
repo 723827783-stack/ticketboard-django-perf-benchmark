@@ -3,7 +3,9 @@
 After the 22:12 submission, an adversarial "hostile buyer" review was run against
 the delivered kit (independent reviewer subagent, read-only).  It found a real
 hole in the verifier and several doc inaccuracies.  This note records what was
-found and how it was fixed in commit 62da829 (and the follow-up board-page commit).
+found and how it was fixed in commits `afbaab4` (verifier hardening), `4fee1a4`
+(minimal board page), `62da829` (doc numbers) and the follow-ups `75495d35`
+(docs cleanup) / `4c73415` (cursor-random workload).
 
 ## The hole (reproduced before the fix)
 
@@ -24,7 +26,9 @@ all** could pass criterion 4's "evasion must fail" requirement.
   same list URL; the response must show the new title (then restores it).  A
   per-URL response cache returns the stale value and fails.
 * **New negative control** `cheat-response-cache` (`variants/cheat_response_cache.patch`,
-  case 10): the response-cache cheat now gets **71/75 FAIL**.
+  case 10): the response-cache cheat now gets **73/75 FAIL** (the two failing
+  checks are `perf.sql.no_n_plus_one` and `perf.response_fresh_after_db_change`;
+  see `verification-artifacts/10-cheat-response-cache.json`).
 * **Board page checks** (`page.board.200`, `page.board.calls_api`): the starter
   now ships a minimal HTML page (`GET /api/board/`) that drives `/api/tickets/`
   via fetch() + cursor "load more".
@@ -35,7 +39,7 @@ all** could pass criterion 4's "evasion must fail" requirement.
 * De-leaked the solver surface: new `PROMPT.md` (no root cause, no solution);
   `TASK.md` keeps design notes but no longer spells out the answer; starter
   comments that named the root cause were removed.
-* Numbers: reference p95 is 16.5–58.3 ms (worst 58.3) over the recorded rounds;
+* Numbers: reference p95 is 16.5–61.4 ms (worst 61.4) over the recorded rounds;
   check counts / matrix counts were wrong in several docs and are now aligned.
 * `initial/docs/API.md`: SQL counting uses `connection.execute_wrapper`
   (not `connection.queries`), "every round's p95 ≤ 250 ms", and the starter's
