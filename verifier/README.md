@@ -23,15 +23,18 @@
    the SQL order, last `next_cursor` null, deterministic pages, no overlap),
    detail shape and comment ordering, null-assignee handling, stats
    consistency, dataset integrity.
-3. Runs the performance gate: five workloads × (2 warm-ups + 20 timed
+3. Runs the performance gate: five fixed workloads + two randomised workloads
+   (a random non-acme tenant, a random cursor page) × (2 warm-ups + 20 timed
    requests) × 3 independent rounds; p95 ≤ 250 ms and ≤ 6 SQL statements per
    request (counted with a Django `execute_wrapper`, not `connection.queries`
    which is capped at 9,000 entries); plus a "SQL count does not grow with
-   limit" N+1 guard (limit 10 vs 100).
+   limit" N+1 guard (limit 10 vs 100) and a response-freshness probe (after a
+   SQL UPDATE the same list URL must return the new title → catches a per-URL
+   response cache).
 4. Writes a machine-readable report; exit code 0 = PASS, 1 = FAIL,
    2 = setup error.
 
-Total: **68 checks** (41 functional + 11 correctness + 4 regression + 12 performance).
+Total: **73 checks** (41 functional + 12 correctness + 4 regression + 16 performance).
 
 ## Usage
 

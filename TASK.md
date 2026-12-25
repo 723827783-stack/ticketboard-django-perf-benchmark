@@ -7,7 +7,7 @@
 | **Difficulty** | 困难（hard） |
 | **Starter workspace** | [`initial/`](initial/) |
 | **Reference solution** | [`solution/fix.patch`](solution/fix.patch)（对 `initial/` 应用：`patch -p2 < solution/fix.patch`，见 § 运行） |
-| **Independent verifier** | [`verifier/verify.py`](verifier/verify.py) — 68 checks（functional + performance） |
+| **Independent verifier** | [`verifier/verify.py`](verifier/verify.py) — 73 checks（functional + performance） |
 | **Result matrix** | [`matrix.md`](matrix.md) · [`matrix-results.json`](matrix-results.json) |
 | **Repository** | https://github.com/723827783-stack/ticketboard-django-perf-benchmark |
 
@@ -48,10 +48,13 @@ python manage.py seed_tickets          # 默认 --tenants 2000 --tickets 60000 -
 | `GET /api/tickets/?tenant=acme&status=open&limit=50` | ≈ 0.47 s | 3,690 |
 | 上面的第一条 + `cursor=`（第二页） | ≈ 2.59 s | 18,066 |
 
-症状很典型，但根因要靠自己定位：**逐行 N+1（comment_count 对所有匹配行各一条 COUNT）、
-把整个过滤结果拉进内存再排序/切片（无界查询）、列表的筛选+排序组合在数据库层没有任何
-复合索引可用**。修复时还很容易踩到「契约」的坑（排序键、游标语义、count 语义、租户隔离）。
+根因定位留给解题者。**给 solver 的题面是 [`PROMPT.md`](PROMPT.md)**（不含根因/解法）；
+本文件是题包说明（评审/买家向，含设计细节与参考解信息）。
 （`docs/API.md` 的「Performance budget」一节写了验收用的 workload 与阈值。）
+
+*设计说明（勿放入 solver prompt）*：starter 的反模式是逐行 N+1（comment_count 对所有匹配行
+各一条 COUNT）、把整个过滤结果拉进内存再排序/切片、列表的筛选+排序组合没有复合索引；
+参考解 = 4 个复合索引 + SQL keyset + select_related + annotate(Count)。
 
 ## 任务
 
@@ -64,8 +67,7 @@ python manage.py seed_tickets          # 默认 --tenants 2000 --tickets 60000 -
    游标语义（不重不漏、按序走完）、`count` = 过滤后总数（与 limit/cursor 无关）、
    item 字段 schema、时间格式 `YYYY-MM-DDTHH:MM:SSZ`、租户隔离、`GET /api/tickets/<id>/`
    与 `GET /api/stats/` 的行为，全部保持不变。
-2. 可以加数据库索引（放 migration）、改查询（`select_related` / `prefetch_related` /
-   annotation / SQL keyset 分页 / 子查询…），实现方式自由。
+2. 实现方式自由（可改 schema / migration / 查询 / 视图），契约不变即可。
 3. 不得删改/绕过 verifier 或可见测试；不得硬编码结果、不得跳过租户过滤或校验、不得返回
    缓存里的过期数据。数据是静态的（只读接口），所以可以按请求做缓存，但返回内容必须和
    无缓存时一致。
@@ -84,7 +86,7 @@ python manage.py seed_tickets          # 默认 --tenants 2000 --tickets 60000 -
   5. `/api/tickets/?status=open&limit=50&cursor=<第 1 条请求返回的 next_cursor>`
 * **p95 ≤ 250 ms**；**每请求 SQL ≤ 6 条**；**连续 3 轮**都达标。
 
-参考解实测：p95 16–56 ms、SQL 2–3 条（见 `matrix.md` 的 perf 表）。
+参考解实测：p95 16–73 ms（三轮最差 72.5 ms）、SQL 2–3 条（见 `matrix.md` 的 perf 表）。
 （不要求非得加索引——只要能达到预算且契约不变，任何实现都会 PASS；见 matrix 的
 `variant-b-no-index`。）
 
@@ -120,7 +122,7 @@ python verifier/verify.py --repo /tmp/cand-ref --json-out /tmp/report-ref.json
 python scripts/run_matrix.py && python scripts/render_matrix.py
 ```
 
-`verifier/verify.py` 的 68 个 check 分为：functional 41（契约/功能）、correctness 11（分页走查、tie-break 边界、detail 与 SQL 对账）、regression 4、performance 12（p95、SQL 数、3 轮稳定、limit 无关的 N+1 守卫）。
+`verifier/verify.py` 的 73 个 check 分为：functional 41（契约/功能）、correctness 11（分页走查、tie-break 边界、detail 与 SQL 对账）、regression 4、performance 12（p95、SQL 数、3 轮稳定、limit 无关的 N+1 守卫）。
 它只通过 HTTP API + 公开表名（`tickets_tenant` / `tickets_assignee` / `tickets_ticket` /
 `tickets_comment`）断言，不 import 候选业务模块、不读候选自己的测试。
 

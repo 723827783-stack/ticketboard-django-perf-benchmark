@@ -13,7 +13,7 @@ Mit licence, 100 % synthetic data.
 | Starter workspace (buggy/slow baseline, Django 5.2 + PostgreSQL 16) | [`initial/`](initial/) |
 | Normative HTTP contract (behaviour that must not change) | [`initial/docs/API.md`](initial/docs/API.md) |
 | Reference solution patch (applies to `initial/`) | [`solution/fix.patch`](solution/fix.patch) |
-| Independent acceptance verifier — 68 checks, black-box HTTP + SQL | [`verifier/verify.py`](verifier/verify.py) · [`verifier/verify_perf.py`](verifier/verify_perf.py) |
+| Independent acceptance verifier — 73 checks, black-box HTTP + SQL | [`verifier/verify.py`](verifier/verify.py) · [`verifier/verify_perf.py`](verifier/verify_perf.py) |
 | Pass/fail result matrix | [`matrix.md`](matrix.md) · [`matrix-results.json`](matrix-results.json) |
 | Raw per-case reports / run log | [`verification-artifacts/`](verification-artifacts/) · [`verification-log.txt`](verification-log.txt) |
 | Alternate solutions, incomplete and cheating variants | [`variants/`](variants/) |
@@ -60,7 +60,7 @@ python scripts/run_matrix.py && python scripts/render_matrix.py
 | case | kind | expected |
 |---|---|---|
 | `initial` | baseline | **FAIL** (functional ok, perf fails: ~2.5 s / ~18k SQL) |
-| `reference` | correct | **PASS** (p95 16–56 ms, SQL 2–3) |
+| `reference` | correct | **PASS** (p95 16–73 ms (worst 72.5), SQL 2–3) |
 | `variant-b-no-index` | correct alternative | **PASS** (same query rewrite, no new indexes) |
 | `variant-c-prefetch` | correct alternative | **PASS** (prefetch_related + len for comment_count) |
 | `incomplete-index-only` | incomplete | **FAIL** |

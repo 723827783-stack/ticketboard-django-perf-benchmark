@@ -46,10 +46,7 @@ def _decode_cursor(token: str):
 
 
 def _serialize_ticket(t: Ticket) -> dict:
-    """Serialize one list item.
-
-    NOTE (starter): this reads related objects lazily, one query per item.
-    """
+    """Serialize one list item."""
     return {
         "id": t.id,
         "title": t.title,
@@ -138,13 +135,8 @@ def ticket_list(request):
     if q:
         qs = qs.filter(title__icontains=q)
 
-    # Starter implementation: pull every matching row and do ordering and
-    # pagination in Python.  Correct, but it does not scale.
     rows = list(qs)
 
-    # Starter implementation detail: so that the serializer does not have to
-    # hit the database per row, it eagerly precomputes ``comment_count`` for
-    # every matching ticket (one COUNT(*) query per row) before paginating.
     for t in rows:
         t.precomputed_comment_count = t.comments.count()
 

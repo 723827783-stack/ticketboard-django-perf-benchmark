@@ -118,8 +118,8 @@ machine and process as the verifier:
   4. `GET /api/tickets/?tenant=acme&status=open&limit=50`
   5. `GET /api/tickets/?status=open&limit=50` using the `next_cursor` from request 1
 * **p95 ≤ 250 ms** per request, and
-* **≤ 6 SQL statements per request** (Django `connection.queries` count).
-* Three independent rounds must all pass (median p95 of each round ≤ 250 ms).
+* **≤ 6 SQL statements per request** (counted with Django `connection.execute_wrapper`; `connection.queries` is capped at 9,000 entries).
+* Three independent rounds must all pass (in every round, every workload's p95 ≤ 250 ms).
 
 The starter workspace returns correct results but uses ~3 s per request and
-~100+ SQL statements per request (N+1 + full load + no composite index).
+~18,065 SQL statements per request for the widest workload (12,088 / 18,066 for others; N+1 + full load + no composite index); p95 1.6–2.6 s.

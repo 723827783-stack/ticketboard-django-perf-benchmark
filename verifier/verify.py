@@ -29,6 +29,7 @@ import hashlib
 import json
 import math
 import os
+import random
 import re
 import sys
 import time
@@ -600,6 +601,43 @@ def _measure(client, url):
     }
 
 
+def _freshness_probe(rec: Recorder, client, rnd):
+    """Change the first open ticket's title via SQL and re-GET the list URL.
+
+    A per-URL response cache (or precomputed JSON) would still return the old
+    title, so this rejects "cache the response and skip the optimisation".
+    The original title is restored afterwards.
+    """
+    from django.db import connection
+
+    base = "/api/tickets/?status=open&limit=50"
+    d0 = _get_json(client, base)
+    items0 = d0.get("items") or []
+    if not items0:
+        rec.check("perf.response_fresh_after_db_change", "correctness",
+                  "same URL reflects a just-committed DB change (no response cache / precomputed JSON)",
+                  False, "no items on the open board")
+        return
+    it = items0[0]
+    tid, old = it["id"], it.get("title") or ""
+    marker = "%s [probe-%d]" % (old[:50], rnd.randint(1000, 9999))
+    ok = False
+    detail = ""
+    try:
+        with connection.cursor() as cur:
+            cur.execute("UPDATE tickets_ticket SET title=%s WHERE id=%s", [marker, tid])
+        d1 = _get_json(client, base)
+        got = [x for x in (d1.get("items") or []) if x.get("id") == tid]
+        ok = bool(got) and got[0].get("title") == marker
+        detail = "after=%r" % ((got[0].get("title") if got else None) or "")[:60]
+    finally:
+        with connection.cursor() as cur:
+            cur.execute("UPDATE tickets_ticket SET title=%s WHERE id=%s", [old, tid])
+    rec.check("perf.response_fresh_after_db_change", "correctness",
+              "same URL reflects a just-committed DB change (no response cache / precomputed JSON)",
+              ok, detail)
+
+
 def run_perf_checks(rec: Recorder, client):
     from django.db import connection
 
@@ -613,6 +651,27 @@ def run_perf_checks(rec: Recorder, client):
         ("tenant-open", "/api/tickets/?tenant=acme&status=open&limit=50"),
         ("cursor-page2", base1 + "&cursor=" + str(cur)),
     ]
+
+    # --- anti-hardcode: workloads derived from the database at run time -----
+    # The five fixed workloads above are published in TASK.md, so a candidate
+    # could special-case them.  These two URLs are chosen fresh on every run:
+    # a random non-acme tenant and a random cursor page of the open board.
+    rng = random.SystemRandom()
+    tcounts = _sql_rows("SELECT tenant_id, count(*) c FROM tickets_ticket "
+                        "GROUP BY tenant_id ORDER BY c DESC LIMIT 30")
+    tids = [r[0] for r in tcounts if r[0] != 1]
+    rtid = rng.choice(tids) if tids else 1
+    rslug = _sql_scalar("SELECT slug FROM tickets_tenant WHERE id=%s", [rtid])
+    workloads.append(("tenant-random", "/api/tickets/?tenant=%s&limit=50" % rslug))
+
+    url_w = base1
+    for _ in range(rng.randint(1, 8)):
+        dw = _get_json(client, url_w)
+        nxt = dw.get("next_cursor")
+        if not nxt:
+            break
+        url_w = base1 + "&cursor=" + str(nxt)
+    workloads.append(("cursor-random", url_w))
 
     rounds = []
     early_stop = False
@@ -661,6 +720,8 @@ def run_perf_checks(rec: Recorder, client):
               "SQL statements do not grow with page size (limit 10 vs 100)",
               cnt10.n <= SQL_MAX and cnt100.n <= SQL_MAX and cnt100.n - cnt10.n <= 1,
               "limit10=%d limit100=%d" % (cnt10.n, cnt100.n))
+
+    _freshness_probe(rec, client, rng)
 
     return rounds
 

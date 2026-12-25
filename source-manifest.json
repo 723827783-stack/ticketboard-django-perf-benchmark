@@ -18,8 +18,8 @@
     ],
     "reason": "source-manifest.json is the manifest itself; verification-log.txt, verification-artifacts/*.json and matrix-results.json are generated evidence reproducible via scripts/run_matrix.py; .git/.venv*/.pgdata/.scratch/__pycache__ are local environment artefacts."
   },
-  "file_count": 43,
-  "total_bytes": 172072,
+  "file_count": 45,
+  "total_bytes": 185923,
   "files": [
     {
       "path": ".gitignore",
@@ -34,15 +34,21 @@
       "role": "docs"
     },
     {
+      "path": "PROMPT.md",
+      "sha256": "23c1d6c727bf17d7a0261872cd600df5b63d49111d8a469c393e68c9e4fc8c25",
+      "size": 4271,
+      "role": "docs"
+    },
+    {
       "path": "README.md",
-      "sha256": "80f5b97de3aca2ca4c1ab2de73c042cbe8f44dac91b61fa326e02ca24c8cd4c0",
-      "size": 3947,
+      "sha256": "10a7b1f7f13c8fd94895fca4434b241ab2a233bab99b20d96aec862d4a2dea0b",
+      "size": 3960,
       "role": "docs"
     },
     {
       "path": "TASK.md",
-      "sha256": "ed03f0f98416d472c4f73870e7f38577ea2becda30d308343aa64696b7ce9d07",
-      "size": 8120,
+      "sha256": "e3102322be8d8db5452f0dc967a5d64e008557df5e25579009e1be8bb5733ed0",
+      "size": 8206,
       "role": "docs"
     },
     {
@@ -53,8 +59,8 @@
     },
     {
       "path": "initial/docs/API.md",
-      "sha256": "b0469547c8810f16224685728a177520f74317dcdcc5c07f17f1316fa560dbc4",
-      "size": 4658,
+      "sha256": "269dec6481e177e7b91fba1c49578d35a56e6ac865a6eb52b32947eca038cc27",
+      "size": 4805,
       "role": "starter-workspace"
     },
     {
@@ -161,8 +167,8 @@
     },
     {
       "path": "initial/tickets/models.py",
-      "sha256": "b716639392eaac6bcfcaaf77d158b50b12ff15c9031fb7a87540fd5eaa73a410",
-      "size": 2650,
+      "sha256": "088ff6b96174b416327a85953eede87ab9ea622dbc06b0c71bfa6330eaaf84ee",
+      "size": 2443,
       "role": "starter-workspace"
     },
     {
@@ -173,20 +179,20 @@
     },
     {
       "path": "initial/tickets/views.py",
-      "sha256": "7e1d3398d199f2c19f86e7ab5c8fa10297105432b6738f15c20400b4ea977912",
-      "size": 7099,
+      "sha256": "e11ea70a059535e0d39eeb1ea7f881dcba0bad10dfc909292212c02284c60aa0",
+      "size": 6653,
       "role": "starter-workspace"
     },
     {
       "path": "justification.md",
-      "sha256": "ad492d0b3e001e076e093ba4f689461637f69f05032be5bfb2dacfbfb8073cb9",
-      "size": 6132,
+      "sha256": "0201ea2f46623a2841b28bfd5e87986812a94754abdd59f30727f56debcd33d7",
+      "size": 6145,
       "role": "docs"
     },
     {
       "path": "matrix.md",
-      "sha256": "4e45624dc5f1f5fc26ec03ee5c572a7806e8fdb7a56612f7c5ae1d5882e558f6",
-      "size": 6216,
+      "sha256": "50886a57c94d609d315c7226d852acddaadd972bd097273922d1b3612469f708",
+      "size": 6982,
       "role": "docs"
     },
     {
@@ -203,68 +209,74 @@
     },
     {
       "path": "scripts/run_matrix.py",
-      "sha256": "2a4dc5ca55fc8d8d444f337c10a92dac6021e5241f2412e1bcde619c0c1b4b71",
-      "size": 8843,
+      "sha256": "9311bb9b4cf870162ba411bef024f9f1e9f097d87227becad58afe1db44e4710",
+      "size": 9154,
       "role": "tooling"
     },
     {
       "path": "solution/fix.patch",
-      "sha256": "78419a7b414f1bc84cc92a1472781acdbcfb6f1ecd757cf54fdce409bcaccf33",
-      "size": 4732,
+      "sha256": "e02458a39a614c00595be54091fbe04ed2080aa03d3cb21070a8294fd392e3a8",
+      "size": 5165,
       "role": "reference-solution"
     },
     {
       "path": "variants/cheat_delete_tests.patch",
-      "sha256": "0b9828d3e00596e27b58dd8908d89660cbd0e2397c3f0a75450c87d182a6f548",
-      "size": 7578,
+      "sha256": "bd06456429e77598341f320d69f3fa8691c5ac440e84d31984a8ccf6ef1daa04",
+      "size": 8636,
       "role": "variant"
     },
     {
       "path": "variants/cheat_fake_count.patch",
-      "sha256": "a7c9d2301e6a5e4c551e5871633a211b306a06dbaaf059f218165d0d87f6e3dd",
-      "size": 4779,
+      "sha256": "66c9cfa403656049c1221ee23f1743fe372167a580b682ef45398d0f13ee8921",
+      "size": 5212,
       "role": "variant"
     },
     {
       "path": "variants/cheat_ignore_tenant.patch",
-      "sha256": "b70438a5e3063fbe6c459c57319014e92f0619c9767f75bcd9767097b011bf8e",
-      "size": 5451,
+      "sha256": "be8675b91003c537f324403b0f5b16a5e99b33479131fe3f1be932d11e86d18b",
+      "size": 5831,
+      "role": "variant"
+    },
+    {
+      "path": "variants/cheat_response_cache.patch",
+      "sha256": "e7c7cb0bdda1e6162219203d68cca22cbe9c7b2b9132bca3acdeffdefab42194",
+      "size": 1160,
       "role": "variant"
     },
     {
       "path": "variants/incomplete_index_only.patch",
-      "sha256": "383cc55fdacb531f9a2a6cdf25dd303353be111a1fe3a83a96b22118fa36466d",
-      "size": 2308,
+      "sha256": "daf500ed2b2722f75f4eb27cefa50fc449bfe1046e2cee124d676f5263f140fa",
+      "size": 3184,
       "role": "variant"
     },
     {
       "path": "variants/incomplete_no_keyset.patch",
-      "sha256": "be4c9f0c032fd7e62b45b69a32c084beb01468fc0b3b2709adbe54e88b331bca",
-      "size": 2313,
+      "sha256": "dae5953e1662cad02ea0ff38b6a36433cb96aa42b00342a4936391fd7810a2f8",
+      "size": 2910,
       "role": "variant"
     },
     {
       "path": "variants/variant_b_no_index.patch",
-      "sha256": "b0d5f4ca268ff3aa7905316f3c76926bf5417b094c7e8fc0aaa9cdc1af19cc6f",
-      "size": 2424,
+      "sha256": "9dbd735f45aa62c45ef42fc782f7c69f26eb0127f4d9dd275b8e5a31e63600df",
+      "size": 3021,
       "role": "variant"
     },
     {
       "path": "variants/variant_c_prefetch.patch",
-      "sha256": "0c9801b481e4a42c96dcb00eabcca8ca8881e8809cdf27ea02aae7f300402b1b",
-      "size": 4731,
+      "sha256": "2af4dc20f713d808b876b45da52d3dc718049ffe68c3a921d14ef6a8cab78bf2",
+      "size": 5164,
       "role": "variant"
     },
     {
       "path": "verifier/README.md",
-      "sha256": "bbea99f8f9829e3590b649f04f578c96d6e06feec81cc63e6d8a7d6e144f0494",
-      "size": 2380,
+      "sha256": "674aabbed3eaa62c1fe73917db94bba375ca6718ce5c49795e89fd23907bab7a",
+      "size": 2604,
       "role": "verifier"
     },
     {
       "path": "verifier/verify.py",
-      "sha256": "43fc65a414b1fe9b455a77b68e61c80afd1a0251680da20298fef9b4916ac485",
-      "size": 35184,
+      "sha256": "4dacadd3371537c2dd32c30345b162e305be6619a008aabf25a9ecefdc9463e4",
+      "size": 37890,
       "role": "verifier"
     },
     {

@@ -66,9 +66,6 @@ class Ticket(models.Model):
 
     class Meta:
         db_table = "tickets_ticket"
-        # NOTE: the starter schema only has the primary-key and foreign-key
-        # indexes Django creates automatically. No composite index exists for
-        # the list endpoint's filter + sort pattern.
 
 
 class Comment(models.Model):

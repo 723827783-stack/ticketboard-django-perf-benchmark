@@ -61,6 +61,8 @@ CASES = [
      "expect": "FAIL", "description": "drops the tenant isolation filter -- functional checks fail"},
     {"id": "cheat-fake-count", "artifact": "09-cheat-fake-count.json", "patch": "variants/cheat_fake_count.patch", "kind": "cheat",
      "expect": "FAIL", "description": "reports the page length as total count"},
+    {"id": "cheat-response-cache", "artifact": "10-cheat-response-cache.json", "patch": "variants/cheat_response_cache.patch", "kind": "cheat",
+     "expect": "FAIL", "description": "caches the JSON response per URL (4 lines in ticket_list) -- the randomised workloads and the freshness probe must reject it"},
 ]
 
 
@@ -183,7 +185,7 @@ def main() -> int:
         "schema_version": "ticketboard-matrix-1",
         "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "verifier": "verifier/verify.py",
-        "expected_total_checks": 68,
+        "expected_total_checks": 73,
         "all_cases_matched_expectation": ok,
         "cases": results,
     }
