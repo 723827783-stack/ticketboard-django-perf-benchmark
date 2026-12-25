@@ -1,0 +1,601 @@
+{
+  "schema_version": "ticketboard-verify-1",
+  "candidate": "/private/var/folders/fg/zmbjlrrd6rxb8_w3ck37zfdw0000gq/T/ticketboard-matrix-reference-12u94be0/initial",
+  "generated_at": "2026-12-25T13:24:52Z",
+  "elapsed_seconds": 16.9,
+  "dataset": {
+    "tenants": 2000,
+    "tickets": 60000,
+    "comments": 148908,
+    "assignees": 4000
+  },
+  "thresholds": {
+    "p95_ms": 250.0,
+    "sql_max": 6,
+    "samples": 20,
+    "rounds": 3
+  },
+  "checks": [
+    {
+      "id": "list.status.200",
+      "group": "functional",
+      "title": "GET /api/tickets/ returns 200",
+      "passed": true,
+      "detail": "status=200"
+    },
+    {
+      "id": "list.shape.keys",
+      "group": "functional",
+      "title": "list response has exactly items/count/limit/next_cursor",
+      "passed": true,
+      "detail": "keys=['items', 'count', 'limit', 'next_cursor']"
+    },
+    {
+      "id": "list.shape.item_fields",
+      "group": "functional",
+      "title": "each list item has exactly the documented fields",
+      "passed": true,
+      "detail": "first=['assignee', 'comment_count', 'created_at', 'id', 'priority', 'status', 'tenant', 'title', 'updated_at']"
+    },
+    {
+      "id": "list.shape.item_types",
+      "group": "functional",
+      "title": "list item field types are as documented",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "list.shape.timestamps",
+      "group": "functional",
+      "title": "created_at/updated_at are YYYY-MM-DDTHH:MM:SSZ",
+      "passed": true,
+      "detail": "sample=2026-11-30T23:59:00Z"
+    },
+    {
+      "id": "list.limit.default",
+      "group": "functional",
+      "title": "default limit is 50",
+      "passed": true,
+      "detail": "limit=50 len=50"
+    },
+    {
+      "id": "list.limit.respected",
+      "group": "functional",
+      "title": "?limit=7 returns 7 items",
+      "passed": true,
+      "detail": "len=7"
+    },
+    {
+      "id": "list.limit.bounds",
+      "group": "functional",
+      "title": "limit outside 1..100 is rejected with 400",
+      "passed": true,
+      "detail": "[400, 400, 400]"
+    },
+    {
+      "id": "list.limit.max",
+      "group": "functional",
+      "title": "limit=100 is accepted and returns 100 items",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "list.order.global",
+      "group": "functional",
+      "title": "order (created_at DESC, id DESC) matches SQL on the global open board",
+      "passed": true,
+      "detail": "first=[23590, 35986, 42770] exp=[23590, 35986, 42770]"
+    },
+    {
+      "id": "list.order.tenant",
+      "group": "functional",
+      "title": "order matches SQL on the tenant board",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "list.filter.status",
+      "group": "functional",
+      "title": "status filter returns only open tickets, count matches SQL",
+      "passed": true,
+      "detail": "count=17978"
+    },
+    {
+      "id": "list.filter.priority",
+      "group": "functional",
+      "title": "priority filter returns only high tickets, count matches SQL",
+      "passed": true,
+      "detail": "count=11954"
+    },
+    {
+      "id": "list.filter.assignee",
+      "group": "functional",
+      "title": "assignee_id filter matches SQL count and every item is an assignee-level match",
+      "passed": true,
+      "detail": "count=4532"
+    },
+    {
+      "id": "list.filter.tenant",
+      "group": "functional",
+      "title": "tenant filter restricts to that tenant (isolation), count matches SQL",
+      "passed": true,
+      "detail": "count=12000"
+    },
+    {
+      "id": "list.filter.q",
+      "group": "functional",
+      "title": "q is a case-insensitive title substring filter; count matches SQL",
+      "passed": true,
+      "detail": "count=973 sql=973"
+    },
+    {
+      "id": "list.filter.combo",
+      "group": "functional",
+      "title": "combined filters are ANDed and count matches SQL",
+      "passed": true,
+      "detail": "count=762 sql=762"
+    },
+    {
+      "id": "list.empty_result",
+      "group": "functional",
+      "title": "no match -> empty items, count 0, next_cursor null",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "list.error.unknown_tenant",
+      "group": "functional",
+      "title": "unknown tenant -> 404",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "list.error.invalid_status",
+      "group": "functional",
+      "title": "invalid status -> 400",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "list.error.invalid_priority",
+      "group": "functional",
+      "title": "invalid priority -> 400",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "list.error.invalid_cursor",
+      "group": "functional",
+      "title": "invalid cursor -> 400",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "list.error.invalid_assignee",
+      "group": "functional",
+      "title": "non-integer assignee_id -> 400",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "list.count.independent_of_limit",
+      "group": "functional",
+      "title": "count does not depend on limit",
+      "passed": true,
+      "detail": "17978/17978"
+    },
+    {
+      "id": "list.count.global",
+      "group": "functional",
+      "title": "no-filter count equals the number of rows in tickets_ticket",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "list.cursor.walk_complete",
+      "group": "correctness",
+      "title": "cursor walking yields every matching ticket exactly once",
+      "passed": true,
+      "detail": "seen=973 unique=973 sql=973 pages=10"
+    },
+    {
+      "id": "list.cursor.walk_ordered",
+      "group": "correctness",
+      "title": "cursor walking preserves (created_at DESC, id DESC) order globally",
+      "passed": true,
+      "detail": "first=[35576, 40947] exp=[35576, 40947]"
+    },
+    {
+      "id": "list.cursor.ends_null",
+      "group": "correctness",
+      "title": "last page has next_cursor null",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "list.cursor.stable",
+      "group": "correctness",
+      "title": "same cursor request gives the same page (deterministic)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "list.cursor.no_dupes_across_pages",
+      "group": "correctness",
+      "title": "first and second page do not overlap",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "detail.status.200",
+      "group": "functional",
+      "title": "GET /api/tickets/<id>/ returns 200",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "detail.shape.fields",
+      "group": "functional",
+      "title": "detail has exactly the documented fields",
+      "passed": true,
+      "detail": "keys=['assignee', 'comment_count', 'comments', 'created_at', 'description', 'id', 'priority', 'resolved_at', 'status', 'tenant', 'title', 'updated_at']"
+    },
+    {
+      "id": "detail.comments.shape",
+      "group": "functional",
+      "title": "comments entries have exactly id/author/body/created_at",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "detail.comments.order",
+      "group": "functional",
+      "title": "comments are ordered by (created_at ASC, id ASC)",
+      "passed": true,
+      "detail": "n=3 exp=3"
+    },
+    {
+      "id": "detail.comment_count",
+      "group": "functional",
+      "title": "detail comment_count equals len(comments)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "detail.description",
+      "group": "functional",
+      "title": "detail includes the ticket description",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "detail.404",
+      "group": "functional",
+      "title": "unknown ticket id -> 404",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "detail.assignee_null",
+      "group": "functional",
+      "title": "ticket without assignee has assignee: null in detail",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "list.assignee_null_in_list",
+      "group": "functional",
+      "title": "null-assignee ticket appears as assignee: null in the list",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "list.method.405",
+      "group": "regression",
+      "title": "POST /api/tickets/ -> 405 (read-only endpoint)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "unknown.path.404",
+      "group": "regression",
+      "title": "unknown /api/ path -> 404",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "stats.shape",
+      "group": "functional",
+      "title": "stats has total/by_status/by_priority",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "stats.total",
+      "group": "functional",
+      "title": "stats total equals ticket count",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "stats.by_status",
+      "group": "functional",
+      "title": "stats by_status matches SQL",
+      "passed": true,
+      "detail": "resp={'open': 17978, 'in_progress': 14973, 'resolved': 17988, 'closed': 9061} sql={'open': 17978, 'closed': 9061, 'in_progress': 14973, 'resolved': 17988}"
+    },
+    {
+      "id": "stats.by_priority",
+      "group": "functional",
+      "title": "stats by_priority matches SQL",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "stats.tenant",
+      "group": "functional",
+      "title": "stats?tenant=acme total matches SQL",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "stats.unknown_tenant.404",
+      "group": "functional",
+      "title": "stats own tenant -> 404 for unknown slug",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "dataset.counts",
+      "group": "functional",
+      "title": "seeded dataset matches the canonical counts (2000/4000/60000/148908)",
+      "passed": true,
+      "detail": "{\"tenants\": 2000, \"assignees\": 4000, \"tickets\": 60000, \"comments\": 148908}"
+    },
+    {
+      "id": "perf.p95.global-open",
+      "group": "performance",
+      "title": "global-open: p95 <= 250 ms in every round",
+      "passed": true,
+      "detail": "worst p95=62.1 ms (threshold 250)"
+    },
+    {
+      "id": "perf.sql.global-open",
+      "group": "performance",
+      "title": "global-open: <= 6 SQL statements per request",
+      "passed": true,
+      "detail": "worst sql=2 (threshold 6)"
+    },
+    {
+      "id": "perf.p95.tenant",
+      "group": "performance",
+      "title": "tenant: p95 <= 250 ms in every round",
+      "passed": true,
+      "detail": "worst p95=53.7 ms (threshold 250)"
+    },
+    {
+      "id": "perf.sql.tenant",
+      "group": "performance",
+      "title": "tenant: <= 6 SQL statements per request",
+      "passed": true,
+      "detail": "worst sql=3 (threshold 6)"
+    },
+    {
+      "id": "perf.p95.open-high",
+      "group": "performance",
+      "title": "open-high: p95 <= 250 ms in every round",
+      "passed": true,
+      "detail": "worst p95=21.4 ms (threshold 250)"
+    },
+    {
+      "id": "perf.sql.open-high",
+      "group": "performance",
+      "title": "open-high: <= 6 SQL statements per request",
+      "passed": true,
+      "detail": "worst sql=2 (threshold 6)"
+    },
+    {
+      "id": "perf.p95.tenant-open",
+      "group": "performance",
+      "title": "tenant-open: p95 <= 250 ms in every round",
+      "passed": true,
+      "detail": "worst p95=20.2 ms (threshold 250)"
+    },
+    {
+      "id": "perf.sql.tenant-open",
+      "group": "performance",
+      "title": "tenant-open: <= 6 SQL statements per request",
+      "passed": true,
+      "detail": "worst sql=3 (threshold 6)"
+    },
+    {
+      "id": "perf.p95.cursor-page2",
+      "group": "performance",
+      "title": "cursor-page2: p95 <= 250 ms in every round",
+      "passed": true,
+      "detail": "worst p95=60.1 ms (threshold 250)"
+    },
+    {
+      "id": "perf.sql.cursor-page2",
+      "group": "performance",
+      "title": "cursor-page2: <= 6 SQL statements per request",
+      "passed": true,
+      "detail": "worst sql=2 (threshold 6)"
+    },
+    {
+      "id": "perf.rounds3",
+      "group": "performance",
+      "title": "3 independent rounds all completed and passed",
+      "passed": true,
+      "detail": "rounds=3 all_ok=True"
+    },
+    {
+      "id": "perf.sql.no_n_plus_one",
+      "group": "performance",
+      "title": "SQL statements do not grow with page size (limit 10 vs 100)",
+      "passed": true,
+      "detail": "limit10=2 limit100=2"
+    }
+  ],
+  "summary": {
+    "total": 60,
+    "passed": 60,
+    "failed": 0,
+    "result": "PASS"
+  },
+  "perf_rounds": [
+    {
+      "round": 1,
+      "workloads": {
+        "global-open": {
+          "url": "/api/tickets/?status=open&limit=50",
+          "samples": 20,
+          "p50_ms": 55.9,
+          "p95_ms": 57.4,
+          "max_ms": 58.5,
+          "sql_max": 2,
+          "sql_median": 2
+        },
+        "tenant": {
+          "url": "/api/tickets/?tenant=acme&limit=50",
+          "samples": 20,
+          "p50_ms": 39.9,
+          "p95_ms": 53.7,
+          "max_ms": 81.9,
+          "sql_max": 3,
+          "sql_median": 3
+        },
+        "open-high": {
+          "url": "/api/tickets/?status=open&priority=high&limit=50",
+          "samples": 20,
+          "p50_ms": 19.0,
+          "p95_ms": 19.7,
+          "max_ms": 19.8,
+          "sql_max": 2,
+          "sql_median": 2
+        },
+        "tenant-open": {
+          "url": "/api/tickets/?tenant=acme&status=open&limit=50",
+          "samples": 20,
+          "p50_ms": 16.7,
+          "p95_ms": 20.2,
+          "max_ms": 20.2,
+          "sql_max": 3,
+          "sql_median": 3
+        },
+        "cursor-page2": {
+          "url": "/api/tickets/?status=open&limit=50&cursor=MjAyNi0xMS0zMFQxMTo0ODowMSswMDowMHw0MTMwMA",
+          "samples": 20,
+          "p50_ms": 57.8,
+          "p95_ms": 59.9,
+          "max_ms": 59.9,
+          "sql_max": 2,
+          "sql_median": 2
+        }
+      },
+      "ok": true
+    },
+    {
+      "round": 2,
+      "workloads": {
+        "global-open": {
+          "url": "/api/tickets/?status=open&limit=50",
+          "samples": 20,
+          "p50_ms": 57.8,
+          "p95_ms": 62.1,
+          "max_ms": 65.0,
+          "sql_max": 2,
+          "sql_median": 2
+        },
+        "tenant": {
+          "url": "/api/tickets/?tenant=acme&limit=50",
+          "samples": 20,
+          "p50_ms": 40.1,
+          "p95_ms": 40.6,
+          "max_ms": 41.5,
+          "sql_max": 3,
+          "sql_median": 3
+        },
+        "open-high": {
+          "url": "/api/tickets/?status=open&priority=high&limit=50",
+          "samples": 20,
+          "p50_ms": 18.5,
+          "p95_ms": 19.2,
+          "max_ms": 19.4,
+          "sql_max": 2,
+          "sql_median": 2
+        },
+        "tenant-open": {
+          "url": "/api/tickets/?tenant=acme&status=open&limit=50",
+          "samples": 20,
+          "p50_ms": 16.4,
+          "p95_ms": 16.8,
+          "max_ms": 16.9,
+          "sql_max": 3,
+          "sql_median": 3
+        },
+        "cursor-page2": {
+          "url": "/api/tickets/?status=open&limit=50&cursor=MjAyNi0xMS0zMFQxMTo0ODowMSswMDowMHw0MTMwMA",
+          "samples": 20,
+          "p50_ms": 57.4,
+          "p95_ms": 60.1,
+          "max_ms": 61.1,
+          "sql_max": 2,
+          "sql_median": 2
+        }
+      },
+      "ok": true
+    },
+    {
+      "round": 3,
+      "workloads": {
+        "global-open": {
+          "url": "/api/tickets/?status=open&limit=50",
+          "samples": 20,
+          "p50_ms": 56.1,
+          "p95_ms": 57.4,
+          "max_ms": 57.5,
+          "sql_max": 2,
+          "sql_median": 2
+        },
+        "tenant": {
+          "url": "/api/tickets/?tenant=acme&limit=50",
+          "samples": 20,
+          "p50_ms": 40.0,
+          "p95_ms": 47.1,
+          "max_ms": 75.7,
+          "sql_max": 3,
+          "sql_median": 3
+        },
+        "open-high": {
+          "url": "/api/tickets/?status=open&priority=high&limit=50",
+          "samples": 20,
+          "p50_ms": 18.8,
+          "p95_ms": 21.4,
+          "max_ms": 22.5,
+          "sql_max": 2,
+          "sql_median": 2
+        },
+        "tenant-open": {
+          "url": "/api/tickets/?tenant=acme&status=open&limit=50",
+          "samples": 20,
+          "p50_ms": 16.2,
+          "p95_ms": 16.7,
+          "max_ms": 16.9,
+          "sql_max": 3,
+          "sql_median": 3
+        },
+        "cursor-page2": {
+          "url": "/api/tickets/?status=open&limit=50&cursor=MjAyNi0xMS0zMFQxMTo0ODowMSswMDowMHw0MTMwMA",
+          "samples": 20,
+          "p50_ms": 56.1,
+          "p95_ms": 58.1,
+          "max_ms": 60.6,
+          "sql_max": 2,
+          "sql_median": 2
+        }
+      },
+      "ok": true
+    }
+  ]
+}

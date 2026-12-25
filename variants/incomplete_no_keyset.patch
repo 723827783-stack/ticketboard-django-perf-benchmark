@@ -1,0 +1,62 @@
+diff --git a/initial/tickets/views.py b/initial/tickets/views.py
+index 1280b63..fff4ab9 100644
+--- a/initial/tickets/views.py
++++ b/initial/tickets/views.py
+@@ -8,6 +8,7 @@ import base64
+ import binascii
+ from datetime import datetime, timezone
+ 
++from django.db.models import Count, Q
+ from django.http import JsonResponse
+ from django.views.decorators.http import require_GET
+ 
+@@ -59,9 +60,7 @@ def _serialize_ticket(t: Ticket) -> dict:
+         "assignee": (
+             {"id": t.assignee.id, "name": t.assignee.name} if t.assignee else None
+         ),
+-        "comment_count": getattr(t, "precomputed_comment_count", None)
+-        if getattr(t, "precomputed_comment_count", None) is not None
+-        else t.comments.count(),
++        "comment_count": t.comment_count,
+         "created_at": _iso(t.created_at),
+         "updated_at": _iso(t.updated_at),
+     }
+@@ -138,28 +137,22 @@ def ticket_list(request):
+     if q:
+         qs = qs.filter(title__icontains=q)
+ 
+-    # Starter implementation: pull every matching row and do ordering and
+-    # pagination in Python.  Correct, but it does not scale.
+-    rows = list(qs)
+-
+-    # Starter implementation detail: so that the serializer does not have to
+-    # hit the database per row, it eagerly precomputes ``comment_count`` for
+-    # every matching ticket (one COUNT(*) query per row) before paginating.
+-    for t in rows:
+-        t.precomputed_comment_count = t.comments.count()
+-
+-    rows.sort(key=lambda t: (t.created_at, t.id), reverse=True)
+-    total = len(rows)
++    total = qs.count()
+ 
++    page_rows = list(
++        qs.select_related("tenant", "assignee")
++        .annotate(comment_count=Count("comments"))
++        .order_by("-created_at", "-id")
++    )
+     if cursor is not None:
+         cursor_ts, cursor_id = cursor
+-        rows = [r for r in rows if (r.created_at, r.id) < (cursor_ts, cursor_id)]
++        page_rows = [r for r in page_rows if (r.created_at, r.id) < (cursor_ts, cursor_id)]
++    has_more = len(page_rows) > limit
++    page = page_rows[:limit]
+ 
+-    page = rows[:limit]
+     items = [_serialize_ticket(t) for t in page]
+-
+     next_cursor = None
+-    if page and len(rows) > limit:
++    if has_more and page:
+         next_cursor = _encode_cursor(page[-1].created_at, page[-1].id)
+ 
+     return JsonResponse(

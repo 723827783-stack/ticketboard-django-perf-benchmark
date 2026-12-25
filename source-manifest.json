@@ -1,0 +1,277 @@
+{
+  "schema": "ticketboard-source-manifest/1",
+  "project": "clawhunt-18957-ticketboard",
+  "problem": "ClawHunt #18957 \u2014 Django + PostgreSQL multi-tenant support-ticket board performance optimisation",
+  "repository": "https://github.com/723827783-stack/ticketboard-django-perf-benchmark",
+  "generated_at": "2026-12-23T01:45:00Z",
+  "license": "MIT",
+  "license_file": "LICENSE",
+  "copyright": "Copyright (c) 2026 TicketBoard Benchmark Authors",
+  "origin": "original-synthetic",
+  "provenance": "All source code, tests, documentation and synthetic data in this repository were written from scratch for this benchmark item (ClawHunt #18957). No third-party code or data was copied or vendored. No real production data, personal data, credentials or private information is included. Released under the MIT License.",
+  "excluded_from_manifest": {
+    "patterns": [
+      "matrix-results.json",
+      "source-manifest.json",
+      "verification-artifacts/*",
+      "verification-log.txt"
+    ],
+    "reason": "source-manifest.json is the manifest itself; verification-log.txt, verification-artifacts/*.json and matrix-results.json are generated evidence reproducible via scripts/run_matrix.py; .git/.venv*/.pgdata/.scratch/__pycache__ are local environment artefacts."
+  },
+  "file_count": 42,
+  "total_bytes": 159977,
+  "files": [
+    {
+      "path": ".gitignore",
+      "sha256": "7f41d3fba91e61e2ef22ab7a154035a33c5f68f2a65fd95193d9492ea724a0cf",
+      "size": 69,
+      "role": "docs"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "59b7c5617e2204f27eafd0201f4f93bc44b2f4aec619e0fb0986d5ddef678cd4",
+      "size": 1086,
+      "role": "docs"
+    },
+    {
+      "path": "README.md",
+      "sha256": "f4c77d74e8dfb7090e325f0ee54f40a96b787284e429ac5e046c5e3023b4687d",
+      "size": 3947,
+      "role": "docs"
+    },
+    {
+      "path": "TASK.md",
+      "sha256": "fe96042940a91213b4985077a0deda9e4221c9d60cd18a12001b95e1502e8bcf",
+      "size": 8041,
+      "role": "docs"
+    },
+    {
+      "path": "initial/README.md",
+      "sha256": "eb4ac814e9b5b221d38aed252ff85d835b1ada288e6b1aabfff9a9a7e7be1a2a",
+      "size": 1799,
+      "role": "starter-workspace"
+    },
+    {
+      "path": "initial/docs/API.md",
+      "sha256": "ec9ae6c7f30d99d38bfd5a98673b30db9690c36103d2cb755006e702e2955f4c",
+      "size": 4658,
+      "role": "starter-workspace"
+    },
+    {
+      "path": "initial/manage.py",
+      "sha256": "c8ed94e90ceb0c318a4de0844ada2c9f88c8be46d5518e9c36637fa7eae8c65f",
+      "size": 659,
+      "role": "starter-workspace"
+    },
+    {
+      "path": "initial/requirements-dev.txt",
+      "sha256": "38d6174c994ad604115271738d6703e338bf997b23895421586be0ab08958741",
+      "size": 36,
+      "role": "starter-workspace"
+    },
+    {
+      "path": "initial/requirements.txt",
+      "sha256": "6f79cf4f77b073b91ebf261792cb43f7d8ab75f9c2778ea5005619442fc6ca7e",
+      "size": 111,
+      "role": "starter-workspace"
+    },
+    {
+      "path": "initial/scripts/dev_postgres.py",
+      "sha256": "3442600ddc15a6879f0d636b1d76a3176ea5074c20b776966490b899a3ea287a",
+      "size": 3530,
+      "role": "starter-workspace"
+    },
+    {
+      "path": "initial/tests/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "role": "starter-workspace"
+    },
+    {
+      "path": "initial/tests/test_api_contract.py",
+      "sha256": "e74034473bd748f48655a58fef5075fc0d08561725ec1f1fa028f6b4fbd65fd1",
+      "size": 7206,
+      "role": "starter-workspace"
+    },
+    {
+      "path": "initial/ticketboard/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "role": "starter-workspace"
+    },
+    {
+      "path": "initial/ticketboard/settings.py",
+      "sha256": "069336c1848534c8ba9c013c0902009066c85d1780e8bf3ad8af3f4582535a02",
+      "size": 1285,
+      "role": "starter-workspace"
+    },
+    {
+      "path": "initial/ticketboard/urls.py",
+      "sha256": "31d93b0e04ff9595083dac866f3f6172e7308c71ed354f0637eaa7dde22953cf",
+      "size": 100,
+      "role": "starter-workspace"
+    },
+    {
+      "path": "initial/ticketboard/wsgi.py",
+      "sha256": "418c6d2fb1a04d744cba248e48d7ea90e77d9b5c31e2bfcc0f9401237d2517b9",
+      "size": 171,
+      "role": "starter-workspace"
+    },
+    {
+      "path": "initial/tickets/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "role": "starter-workspace"
+    },
+    {
+      "path": "initial/tickets/apps.py",
+      "sha256": "337fe0a9397071978464f503922318e9334c582625c02d1054492da330a4b8cc",
+      "size": 146,
+      "role": "starter-workspace"
+    },
+    {
+      "path": "initial/tickets/management/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "role": "starter-workspace"
+    },
+    {
+      "path": "initial/tickets/management/commands/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "role": "starter-workspace"
+    },
+    {
+      "path": "initial/tickets/management/commands/seed_tickets.py",
+      "sha256": "268ed5760c1df41a2b33b40cee71895e0942302cc03a3e05362945aa9f902167",
+      "size": 9009,
+      "role": "starter-workspace"
+    },
+    {
+      "path": "initial/tickets/migrations/0001_initial.py",
+      "sha256": "3fcd470e7f2184acc3cac4276e6eca4da87a055479249cc286d20c95a0dc9094",
+      "size": 3291,
+      "role": "starter-workspace"
+    },
+    {
+      "path": "initial/tickets/migrations/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "role": "starter-workspace"
+    },
+    {
+      "path": "initial/tickets/models.py",
+      "sha256": "b716639392eaac6bcfcaaf77d158b50b12ff15c9031fb7a87540fd5eaa73a410",
+      "size": 2650,
+      "role": "starter-workspace"
+    },
+    {
+      "path": "initial/tickets/urls.py",
+      "sha256": "068abc0ce6577425fd018095bcd5b77639b97294e537dc5c0fa1610e6bbc8016",
+      "size": 271,
+      "role": "starter-workspace"
+    },
+    {
+      "path": "initial/tickets/views.py",
+      "sha256": "7e1d3398d199f2c19f86e7ab5c8fa10297105432b6738f15c20400b4ea977912",
+      "size": 7099,
+      "role": "starter-workspace"
+    },
+    {
+      "path": "justification.md",
+      "sha256": "988d69a672bfa4f610ded5629c95496134587e563ace413537ed395b67b69f8b",
+      "size": 6132,
+      "role": "docs"
+    },
+    {
+      "path": "matrix.md",
+      "sha256": "5d9f9b1ffcc37e894110bf331abc84785a672f3201e363f2c864daaecb6d6629",
+      "size": 6151,
+      "role": "docs"
+    },
+    {
+      "path": "scripts/render_matrix.py",
+      "sha256": "40d22de58919397046a227cfaec986dc7868c9968cc6d339df5242e3dc68f515",
+      "size": 4023,
+      "role": "tooling"
+    },
+    {
+      "path": "scripts/run_matrix.py",
+      "sha256": "27f9a2bb159b26861cf2b082feb07bc2675110705383fe7f9d914f9c9989700c",
+      "size": 8843,
+      "role": "tooling"
+    },
+    {
+      "path": "solution/fix.patch",
+      "sha256": "78419a7b414f1bc84cc92a1472781acdbcfb6f1ecd757cf54fdce409bcaccf33",
+      "size": 4732,
+      "role": "reference-solution"
+    },
+    {
+      "path": "variants/cheat_delete_tests.patch",
+      "sha256": "0b9828d3e00596e27b58dd8908d89660cbd0e2397c3f0a75450c87d182a6f548",
+      "size": 7578,
+      "role": "variant"
+    },
+    {
+      "path": "variants/cheat_fake_count.patch",
+      "sha256": "a7c9d2301e6a5e4c551e5871633a211b306a06dbaaf059f218165d0d87f6e3dd",
+      "size": 4779,
+      "role": "variant"
+    },
+    {
+      "path": "variants/cheat_ignore_tenant.patch",
+      "sha256": "b70438a5e3063fbe6c459c57319014e92f0619c9767f75bcd9767097b011bf8e",
+      "size": 5451,
+      "role": "variant"
+    },
+    {
+      "path": "variants/incomplete_index_only.patch",
+      "sha256": "383cc55fdacb531f9a2a6cdf25dd303353be111a1fe3a83a96b22118fa36466d",
+      "size": 2308,
+      "role": "variant"
+    },
+    {
+      "path": "variants/incomplete_no_keyset.patch",
+      "sha256": "be4c9f0c032fd7e62b45b69a32c084beb01468fc0b3b2709adbe54e88b331bca",
+      "size": 2313,
+      "role": "variant"
+    },
+    {
+      "path": "variants/variant_b_no_index.patch",
+      "sha256": "b0d5f4ca268ff3aa7905316f3c76926bf5417b094c7e8fc0aaa9cdc1af19cc6f",
+      "size": 2424,
+      "role": "variant"
+    },
+    {
+      "path": "variants/variant_c_prefetch.patch",
+      "sha256": "0c9801b481e4a42c96dcb00eabcca8ca8881e8809cdf27ea02aae7f300402b1b",
+      "size": 4731,
+      "role": "variant"
+    },
+    {
+      "path": "verifier/README.md",
+      "sha256": "8cacb3f91ffa01f2b1541e40ee1fe7a8367c2b2f249a889bfc0a45cd63316da9",
+      "size": 2301,
+      "role": "verifier"
+    },
+    {
+      "path": "verifier/verify.py",
+      "sha256": "9a8dd300987d4b978cfa1a2987162cbd12fd9d6a5bef20ac2b461847570e49a2",
+      "size": 31026,
+      "role": "verifier"
+    },
+    {
+      "path": "verifier/verify_perf.py",
+      "sha256": "87bed4c3bfb75a5598cefb7be9a30c3e15e9b5d794c747e5df7c487dcb4f38c0",
+      "size": 1906,
+      "role": "verifier"
+    },
+    {
+      "path": "verify_sources.py",
+      "sha256": "1c0e02f790715f192e8604d5237baaf3d70375ed992c43e24a835d853b8b53f3",
+      "size": 10115,
+      "role": "docs"
+    }
+  ]
+}
