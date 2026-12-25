@@ -6,7 +6,7 @@
 | **Type** | 性能优化（performance optimisation）+ 正确性回归 |
 | **Difficulty** | 困难（hard） |
 | **Starter workspace** | [`initial/`](initial/) |
-| **Reference solution** | [`solution/fix.patch`](solution/fix.patch)（`git apply` 到 `initial/`） |
+| **Reference solution** | [`solution/fix.patch`](solution/fix.patch)（对 `initial/` 应用：`patch -p2 < solution/fix.patch`，见 § 运行） |
 | **Independent verifier** | [`verifier/verify.py`](verifier/verify.py) — 68 checks（functional + performance） |
 | **Result matrix** | [`matrix.md`](matrix.md) · [`matrix-results.json`](matrix-results.json) |
 | **Repository** | https://github.com/723827783-stack/ticketboard-django-perf-benchmark |

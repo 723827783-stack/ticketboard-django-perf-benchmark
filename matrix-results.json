@@ -2,7 +2,7 @@
   "schema_version": "ticketboard-matrix-1",
   "generated_at": "2026-12-25T14:00:23Z",
   "verifier": "verifier/verify.py",
-  "expected_total_checks": 60,
+  "expected_total_checks": 68,
   "all_cases_matched_expectation": true,
   "cases": [
     {
