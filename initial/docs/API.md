@@ -122,4 +122,4 @@ machine and process as the verifier:
 * Three independent rounds must all pass (in every round, every workload's p95 ≤ 250 ms).
 
 The starter workspace returns correct results but uses ~3 s per request and
-~18,065 SQL statements per request for the widest workload (12,088 / 18,066 for others; N+1 + full load + no composite index); p95 1.6–2.6 s.
+~18,065 SQL statements per request for the widest workload (12,088 / 18,066 for others); p95 ~1.6–2.6 s.

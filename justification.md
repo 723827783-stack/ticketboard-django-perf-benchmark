@@ -88,7 +88,7 @@ solution, and acceptance criteria / a verifier (see `TASK.md` § 验收标准).
 ## 5. Known limitations
 
 * p95 is hardware-dependent; acceptance is based on the fixed workload,
-  same machine/process, with the recorded margins (reference p95 16–61 ms (worst 61.2) vs a
+  same machine/process, with the recorded margins (reference p95 16.5–58.3 ms (worst 58.3) vs a
   250 ms budget; the starter is ~10–20× over budget).
 * Only the read path is benchmarked; concurrent writes and authentication are
   out of scope.
@@ -97,4 +97,4 @@ solution, and acceptance criteria / a verifier (see `TASK.md` § 验收标准).
 * The `verifier/verify.py` "75 checks" number depends on the run: two optional
   checks (`detail.assignee_null`, `list.assignee_null_in_list`) are only
   emitted if a null-assignee ticket exists in the seeded data (it does in the
-  canonical seed; the reported total is 73).
+  canonical seed; the reported total is 75).

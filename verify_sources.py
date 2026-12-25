@@ -122,7 +122,7 @@ def build_manifest() -> dict:
         "project": "clawhunt-18957-ticketboard",
         "problem": "ClawHunt #18957 — Django + PostgreSQL multi-tenant support-ticket board performance optimisation",
         "repository": "https://github.com/723827783-stack/ticketboard-django-perf-benchmark",
-        "generated_at": "2026-12-23T01:45:00Z",
+        "generated_at": "2026-12-25T17:45:00Z",
         "license": "MIT",
         "license_file": "LICENSE",
         "copyright": "Copyright (c) 2026 TicketBoard Benchmark Authors",

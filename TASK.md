@@ -89,7 +89,7 @@ python manage.py seed_tickets          # 默认 --tenants 2000 --tickets 60000 -
   5. `/api/tickets/?status=open&limit=50&cursor=<第 1 条请求返回的 next_cursor>`
 * **p95 ≤ 250 ms**；**每请求 SQL ≤ 6 条**；**连续 3 轮**都达标。
 
-参考解实测：p95 16–61 ms（三轮最差 61.2 ms）、SQL 2–3 条（见 `matrix.md` 的 perf 表）。
+参考解实测：p95 16.5–58.3 ms（三轮最差 58.3 ms）、SQL 2–3 条（见 `matrix.md` 的 perf 表）。
 （不要求非得加索引——只要能达到预算且契约不变，任何实现都会 PASS；见 matrix 的
 `variant-b-no-index`。）
 

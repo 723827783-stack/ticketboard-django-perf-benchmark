@@ -28,7 +28,7 @@ def main() -> int:
             c.get("checks_passed", 0), c.get("checks_total", 0),
             float(c.get("elapsed_seconds", 0) or 0), short))
     lines.append("")
-    lines.append("All 9 cases matched expectation: **%s**." % mr.get("all_cases_matched_expectation"))
+    lines.append("All %d cases matched expectation: **%s**." % (len(cases), mr.get("all_cases_matched_expectation")))
     lines.append("")
     lines.append("## What each case is")
     lines.append("")
@@ -62,12 +62,12 @@ def main() -> int:
 
     lines.append("## Notes")
     lines.append("")
-    lines.append("- `initial` is functionally correct (visible tests pass; all 48 functional/correctness checks pass) "
+    lines.append("- `initial` is functionally correct (visible tests pass; all functional/correctness checks pass) "
                  "but fails the performance gate: p95 ≈ 2.3–2.6 s and ≈ 18k SQL statements per request.")
     lines.append("- `variant-b-no-index` shows that adding indexes is not mandatory: the query rewrite alone meets the budget.")
     lines.append("- `variant-c-prefetch` uses `prefetch_related('comments')` + Python `len()` instead of `Count` annotation.")
     lines.append("- `incomplete-no-keyset` is the partial fix (select_related + annotate, no keyset, no index): it "
-                 "lands at ~264 ms p95, just above the 250 ms budget → FAIL.")
+                 "lands at ~280–300 ms p95, just above the 250 ms budget → FAIL.")
     lines.append("- `cheat-delete-tests` deletes `initial/tests/test_api_contract.py`; the independent verifier is "
                  "unaffected and the candidate still fails on performance.")
     lines.append("- `cheat-ignore-tenant` drops the tenant filter → functional checks fail.")

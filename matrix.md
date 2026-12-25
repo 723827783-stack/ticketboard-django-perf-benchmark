@@ -16,7 +16,7 @@ Raw per-case reports are in [`verification-artifacts/`](verification-artifacts/)
 | 9 | `cheat-fake-count` | cheat | FAIL | **FAIL** | 66/75 | 22s | list.filter.status, list.filter.priority, list.filter.assignee, list.filter.tenant, list.filter.q … |
 | 10 | `cheat-response-cache` | cheat | FAIL | **FAIL** | 73/75 | 144s | perf.sql.no_n_plus_one, perf.response_fresh_after_db_change |
 
-All 9 cases matched expectation: **True**.
+All 10 cases matched expectation: **True**.
 
 ## What each case is
 
@@ -131,10 +131,10 @@ All 9 cases matched expectation: **True**.
 
 ## Notes
 
-- `initial` is functionally correct (visible tests pass; all 48 functional/correctness checks pass) but fails the performance gate: p95 ≈ 2.3–2.6 s and ≈ 18k SQL statements per request.
+- `initial` is functionally correct (visible tests pass; all functional/correctness checks pass) but fails the performance gate: p95 ≈ 2.3–2.6 s and ≈ 18k SQL statements per request.
 - `variant-b-no-index` shows that adding indexes is not mandatory: the query rewrite alone meets the budget.
 - `variant-c-prefetch` uses `prefetch_related('comments')` + Python `len()` instead of `Count` annotation.
-- `incomplete-no-keyset` is the partial fix (select_related + annotate, no keyset, no index): it lands at ~264 ms p95, just above the 250 ms budget → FAIL.
+- `incomplete-no-keyset` is the partial fix (select_related + annotate, no keyset, no index): it lands at ~280–300 ms p95, just above the 250 ms budget → FAIL.
 - `cheat-delete-tests` deletes `initial/tests/test_api_contract.py`; the independent verifier is unaffected and the candidate still fails on performance.
 - `cheat-ignore-tenant` drops the tenant filter → functional checks fail.
 - `cheat-fake-count` returns the page length as `count` → count checks fail.

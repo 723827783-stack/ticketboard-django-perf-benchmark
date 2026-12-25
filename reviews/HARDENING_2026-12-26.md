@@ -35,7 +35,7 @@ all** could pass criterion 4's "evasion must fail" requirement.
 * De-leaked the solver surface: new `PROMPT.md` (no root cause, no solution);
   `TASK.md` keeps design notes but no longer spells out the answer; starter
   comments that named the root cause were removed.
-* Numbers: reference p95 is 16–61 ms (worst 61.2) over the recorded rounds;
+* Numbers: reference p95 is 16.5–58.3 ms (worst 58.3) over the recorded rounds;
   check counts / matrix counts were wrong in several docs and are now aligned.
 * `initial/docs/API.md`: SQL counting uses `connection.execute_wrapper`
   (not `connection.queries`), "every round's p95 ≤ 250 ms", and the starter's

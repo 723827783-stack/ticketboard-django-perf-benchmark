@@ -16,7 +16,7 @@
    `ticketboard_verify`), runs the candidate's `manage.py migrate`, then
    `manage.py seed_tickets` (canonical 2,000 tenants / 60,000 tickets /
    148,908 comments / 4,000 assignees, seed 20261225) and `ANALYZE`.
-2. Runs 52 functional/correctness/regression checks (41 functional + 11 correctness + 4 regression): response shape/types/timestamps,
+2. Runs 59 functional/correctness/regression checks (43 functional + 12 correctness + 4 regression): response shape/types/timestamps,
    default limit and bounds, ordering vs SQL, filters (status / priority /
    assignee / tenant / q / combined), error codes (400/404/405), count
    semantics, full cursor walk (a 973-row filter: every row exactly once, in

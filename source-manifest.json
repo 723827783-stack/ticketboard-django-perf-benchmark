@@ -3,7 +3,7 @@
   "project": "clawhunt-18957-ticketboard",
   "problem": "ClawHunt #18957 \u2014 Django + PostgreSQL multi-tenant support-ticket board performance optimisation",
   "repository": "https://github.com/723827783-stack/ticketboard-django-perf-benchmark",
-  "generated_at": "2026-12-23T01:45:00Z",
+  "generated_at": "2026-12-25T17:45:00Z",
   "license": "MIT",
   "license_file": "LICENSE",
   "copyright": "Copyright (c) 2026 TicketBoard Benchmark Authors",
@@ -19,7 +19,7 @@
     "reason": "source-manifest.json is the manifest itself; verification-log.txt, verification-artifacts/*.json and matrix-results.json are generated evidence reproducible via scripts/run_matrix.py; .git/.venv*/.pgdata/.scratch/__pycache__ are local environment artefacts."
   },
   "file_count": 48,
-  "total_bytes": 193942,
+  "total_bytes": 193943,
   "files": [
     {
       "path": ".gitignore",
@@ -41,14 +41,14 @@
     },
     {
       "path": "README.md",
-      "sha256": "b54e3aecafc73601bb8fba8d010c7cf0a5217a4de888c79b474315946324121f",
-      "size": 3960,
+      "sha256": "81ff916604f64ad5d3e91eb099da106430f0f7c77e5e74b10ad0119da8209f99",
+      "size": 3964,
       "role": "docs"
     },
     {
       "path": "TASK.md",
-      "sha256": "f36b673adf8ebe0dc331890aadb13edf9b59e313bef95528122e299485d76f22",
-      "size": 8509,
+      "sha256": "a00e9d75c781760b8024ce54205d1d345d17830421b3eda0dbe38284e529d356",
+      "size": 8513,
       "role": "docs"
     },
     {
@@ -59,8 +59,8 @@
     },
     {
       "path": "initial/docs/API.md",
-      "sha256": "269dec6481e177e7b91fba1c49578d35a56e6ac865a6eb52b32947eca038cc27",
-      "size": 4805,
+      "sha256": "e3719f0d4a0515a42a6ffbccbf6f2176231ad1517daea5d10eb34b8b5b5799ca",
+      "size": 4768,
       "role": "starter-workspace"
     },
     {
@@ -197,20 +197,20 @@
     },
     {
       "path": "justification.md",
-      "sha256": "0507e8c66ed361b7ef66b27658fe14934e566f740877b94b5482bb0d862efd28",
-      "size": 6145,
+      "sha256": "b941d0212618b61f0b0f9a3c9db819af28614a0327051e7f5c1abb63f8005c7d",
+      "size": 6149,
       "role": "docs"
     },
     {
       "path": "matrix.md",
-      "sha256": "5a109c9676010712655ad0db817140a97237a62e82be6ee4d39df032d6c7b4f9",
-      "size": 6983,
+      "sha256": "38fbc85c17632b5e651f3b785fe5f0830d585f137d9b30c2336721ddbb3bac7a",
+      "size": 6987,
       "role": "docs"
     },
     {
       "path": "reviews/HARDENING_2026-12-26.md",
-      "sha256": "37d37798df4b56d63fd2d2cdd36003b38ccfaf184ab93f45125472bc9250d8b4",
-      "size": 2806,
+      "sha256": "52324c83f18193cbac70431e62998c93fd87204e1d09e96a93951c58acba0196",
+      "size": 2810,
       "role": "docs"
     },
     {
@@ -221,8 +221,8 @@
     },
     {
       "path": "scripts/render_matrix.py",
-      "sha256": "40d22de58919397046a227cfaec986dc7868c9968cc6d339df5242e3dc68f515",
-      "size": 4023,
+      "sha256": "9056e3ddfa431e6b0065bb4aa641306dcb2347c5ba0928a276808a4ddfb365d8",
+      "size": 4041,
       "role": "tooling"
     },
     {
@@ -287,7 +287,7 @@
     },
     {
       "path": "verifier/README.md",
-      "sha256": "6e642db7846db8dad2800f3983439851006e455eccc40fbf8ab2b745b94d7eec",
+      "sha256": "00eb1485e2c08a39c28e62be94155bebd82ecfcc712ab2e26d8a306113272cb6",
       "size": 2604,
       "role": "verifier"
     },
@@ -305,7 +305,7 @@
     },
     {
       "path": "verify_sources.py",
-      "sha256": "1c0e02f790715f192e8604d5237baaf3d70375ed992c43e24a835d853b8b53f3",
+      "sha256": "1d5a58781d0696b574d139597454d6bb5cd87bbb4bea85dc3b1ee980641ea0c5",
       "size": 10115,
       "role": "docs"
     }
