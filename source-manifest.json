@@ -19,7 +19,7 @@
     "reason": "source-manifest.json is the manifest itself; verification-log.txt, verification-artifacts/*.json and matrix-results.json are generated evidence reproducible via scripts/run_matrix.py; .git/.venv*/.pgdata/.scratch/__pycache__ are local environment artefacts."
   },
   "file_count": 48,
-  "total_bytes": 193943,
+  "total_bytes": 186045,
   "files": [
     {
       "path": ".gitignore",
@@ -203,7 +203,7 @@
     },
     {
       "path": "matrix.md",
-      "sha256": "38fbc85c17632b5e651f3b785fe5f0830d585f137d9b30c2336721ddbb3bac7a",
+      "sha256": "3bc38d7c7de56293515945de12168d60e1fb04000725b0e596d12b6060279ac2",
       "size": 6987,
       "role": "docs"
     },
@@ -233,26 +233,26 @@
     },
     {
       "path": "solution/fix.patch",
-      "sha256": "e02458a39a614c00595be54091fbe04ed2080aa03d3cb21070a8294fd392e3a8",
-      "size": 5165,
+      "sha256": "59925f0b49ab3ce09edc9b9b092a2a029f54834bb7e93b44281d454ca177db8a",
+      "size": 4125,
       "role": "reference-solution"
     },
     {
       "path": "variants/cheat_delete_tests.patch",
-      "sha256": "bd06456429e77598341f320d69f3fa8691c5ac440e84d31984a8ccf6ef1daa04",
-      "size": 8636,
+      "sha256": "fcc739bd3335e9dabfa53ad188bdf4a5bbe7b42576287d2a81040af8c5f639a6",
+      "size": 7596,
       "role": "variant"
     },
     {
       "path": "variants/cheat_fake_count.patch",
-      "sha256": "66c9cfa403656049c1221ee23f1743fe372167a580b682ef45398d0f13ee8921",
-      "size": 5212,
+      "sha256": "d7964d4d02b29db4ca7122db7cebea3fb2beb2ce44aff1645225a668820e05dc",
+      "size": 4172,
       "role": "variant"
     },
     {
       "path": "variants/cheat_ignore_tenant.patch",
-      "sha256": "be8675b91003c537f324403b0f5b16a5e99b33479131fe3f1be932d11e86d18b",
-      "size": 5831,
+      "sha256": "2af093156c3b3b4a9a70e72fade208e8c1c45878d7272729f3caeee417180420",
+      "size": 4791,
       "role": "variant"
     },
     {
@@ -263,26 +263,26 @@
     },
     {
       "path": "variants/incomplete_index_only.patch",
-      "sha256": "daf500ed2b2722f75f4eb27cefa50fc449bfe1046e2cee124d676f5263f140fa",
-      "size": 3184,
+      "sha256": "a4bf2e82879b966698bf7ad174066651bcee1e86e84b12ea29ba2d4dc0f12098",
+      "size": 2144,
       "role": "variant"
     },
     {
       "path": "variants/incomplete_no_keyset.patch",
-      "sha256": "dae5953e1662cad02ea0ff38b6a36433cb96aa42b00342a4936391fd7810a2f8",
-      "size": 2910,
+      "sha256": "94f24e2dd217193331fe6981ffab2081dfcb92a0ca239eacb1fc53560c02e07d",
+      "size": 1870,
       "role": "variant"
     },
     {
       "path": "variants/variant_b_no_index.patch",
-      "sha256": "9dbd735f45aa62c45ef42fc782f7c69f26eb0127f4d9dd275b8e5a31e63600df",
-      "size": 3021,
+      "sha256": "9ac0e580e0e44a48a57b1b9c9a41720f5e7d352f3dff954ad962f221e616db78",
+      "size": 1981,
       "role": "variant"
     },
     {
       "path": "variants/variant_c_prefetch.patch",
-      "sha256": "2af4dc20f713d808b876b45da52d3dc718049ffe68c3a921d14ef6a8cab78bf2",
-      "size": 5164,
+      "sha256": "88ab6f4f752bae937b2a2faa43f4ae03b5623707554758e0134847331def0877",
+      "size": 4124,
       "role": "variant"
     },
     {
@@ -293,8 +293,8 @@
     },
     {
       "path": "verifier/verify.py",
-      "sha256": "7aebbba603df8b061eeb99b22608cfc8a624526ebb1074a2255705f0fc5b1ede",
-      "size": 38469,
+      "sha256": "b7fc2122f68c5ee568d723117590da9ffd3a8ffbbc4e499fb231e9e13b3db0ef",
+      "size": 38891,
       "role": "verifier"
     },
     {

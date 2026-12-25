@@ -1,18 +1,3 @@
-diff -ruN a/initial/docs/API.md b/initial/docs/API.md
---- a/initial/docs/API.md	2026-12-26 00:33:43
-+++ b/initial/docs/API.md	2026-12-25 22:11:48
-@@ -118,8 +118,8 @@
-   4. `GET /api/tickets/?tenant=acme&status=open&limit=50`
-   5. `GET /api/tickets/?status=open&limit=50` using the `next_cursor` from request 1
- * **p95 ≤ 250 ms** per request, and
--* **≤ 6 SQL statements per request** (counted with Django `connection.execute_wrapper`; `connection.queries` is capped at 9,000 entries).
--* Three independent rounds must all pass (in every round, every workload's p95 ≤ 250 ms).
-+* **≤ 6 SQL statements per request** (Django `connection.queries` count).
-+* Three independent rounds must all pass (median p95 of each round ≤ 250 ms).
- 
- The starter workspace returns correct results but uses ~3 s per request and
--~18,065 SQL statements per request for the widest workload (12,088 / 18,066 for others; N+1 + full load + no composite index); p95 1.6–2.6 s.
-+~100+ SQL statements per request (N+1 + full load + no composite index).
 diff -ruN a/initial/tests/test_api_contract.py b/initial/tests/test_api_contract.py
 --- a/initial/tests/test_api_contract.py	2026-12-25 21:20:32
 +++ b/initial/tests/test_api_contract.py	2026-12-26 00:41:25

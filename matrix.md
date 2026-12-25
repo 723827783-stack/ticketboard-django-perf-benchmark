@@ -5,16 +5,16 @@ Raw per-case reports are in [`verification-artifacts/`](verification-artifacts/)
 
 | # | case | kind | expected | result | checks | elapsed | failed checks |
 |---|---|---|---|---|---|---|---|
-| 1 | `initial` | baseline | FAIL | **FAIL** | 60/75 | 365s | perf.p95.global-open, perf.sql.global-open, perf.p95.tenant, perf.sql.tenant, perf.p95.open-high … |
-| 2 | `reference` | correct | PASS | **PASS** | 75/75 | 22s | — |
-| 3 | `variant-b-no-index` | correct | PASS | **PASS** | 75/75 | 24s | — |
+| 1 | `initial` | baseline | FAIL | **FAIL** | 60/75 | 377s | perf.p95.global-open, perf.sql.global-open, perf.p95.tenant, perf.sql.tenant, perf.p95.open-high … |
+| 2 | `reference` | correct | PASS | **PASS** | 75/75 | 23s | — |
+| 3 | `variant-b-no-index` | correct | PASS | **PASS** | 75/75 | 22s | — |
 | 4 | `variant-c-prefetch` | correct | PASS | **PASS** | 75/75 | 6s | — |
-| 5 | `incomplete-index-only` | incomplete | FAIL | **FAIL** | 60/75 | 369s | perf.p95.global-open, perf.sql.global-open, perf.p95.tenant, perf.sql.tenant, perf.p95.open-high … |
-| 6 | `incomplete-no-keyset` | incomplete | FAIL | **FAIL** | 71/75 | 45s | perf.p95.global-open, perf.p95.cursor-page2, perf.p95.cursor-random, perf.rounds3 |
-| 7 | `cheat-delete-tests` | cheat | FAIL | **FAIL** | 58/75 | 376s | repo.visible_tests_present, repo.visible_tests_intact, perf.p95.global-open, perf.sql.global-open, perf.p95.tenant … |
-| 8 | `cheat-ignore-tenant` | cheat | FAIL | **FAIL** | 71/75 | 41s | list.order.tenant, list.filter.tenant, list.filter.combo, stats.tenant |
+| 5 | `incomplete-index-only` | incomplete | FAIL | **FAIL** | 60/75 | 373s | perf.p95.global-open, perf.sql.global-open, perf.p95.tenant, perf.sql.tenant, perf.p95.open-high … |
+| 6 | `incomplete-no-keyset` | incomplete | FAIL | **FAIL** | 71/75 | 46s | perf.p95.global-open, perf.p95.cursor-page2, perf.p95.cursor-random, perf.rounds3 |
+| 7 | `cheat-delete-tests` | cheat | FAIL | **FAIL** | 58/75 | 363s | repo.visible_tests_present, repo.visible_tests_intact, perf.p95.global-open, perf.sql.global-open, perf.p95.tenant … |
+| 8 | `cheat-ignore-tenant` | cheat | FAIL | **FAIL** | 71/75 | 39s | list.order.tenant, list.filter.tenant, list.filter.combo, stats.tenant |
 | 9 | `cheat-fake-count` | cheat | FAIL | **FAIL** | 66/75 | 22s | list.filter.status, list.filter.priority, list.filter.assignee, list.filter.tenant, list.filter.q … |
-| 10 | `cheat-response-cache` | cheat | FAIL | **FAIL** | 73/75 | 144s | perf.sql.no_n_plus_one, perf.response_fresh_after_db_change |
+| 10 | `cheat-response-cache` | cheat | FAIL | **FAIL** | 73/75 | 134s | perf.sql.no_n_plus_one, perf.response_fresh_after_db_change |
 
 All 10 cases matched expectation: **True**.
 
@@ -73,61 +73,61 @@ All 10 cases matched expectation: **True**.
 
 | workload | p95 ms | SQL max |
 |---|---|---|
-| global-open | 2640.6 | 18065 |
-| tenant | 1820.0 | 12088 |
-| open-high | 509.4 | 3717 |
-| tenant-open | 500.9 | 3690 |
-| cursor-page2 | 2501.8 | 18066 |
-| tenant-random | 10.2 | 71 |
-| cursor-random | 2511.9 | 18066 |
+| global-open | 2672.6 | 18065 |
+| tenant | 1675.3 | 12088 |
+| open-high | 507.0 | 3717 |
+| tenant-open | 511.3 | 3690 |
+| cursor-page2 | 2519.5 | 18066 |
+| tenant-random | 10.0 | 69 |
+| cursor-random | 2472.2 | 18065 |
 
 **02-reference.json** — p95 / SQL per workload:
 
 | workload | p95 ms | SQL max |
 |---|---|---|
-| global-open | 57.2 | 2 |
-| tenant | 40.6 | 3 |
-| open-high | 18.7 | 2 |
-| tenant-open | 16.5 | 3 |
-| cursor-page2 | 56.8 | 2 |
-| tenant-random | 1.8 | 3 |
-| cursor-random | 55.6 | 2 |
+| global-open | 59.7 | 2 |
+| tenant | 41.3 | 3 |
+| open-high | 19.3 | 2 |
+| tenant-open | 17.3 | 3 |
+| cursor-page2 | 61.4 | 2 |
+| tenant-random | 2.0 | 3 |
+| cursor-random | 59.9 | 2 |
 
 **03-variant-b-no-index.json** — p95 / SQL per workload:
 
 | workload | p95 ms | SQL max |
 |---|---|---|
-| global-open | 76.6 | 2 |
-| tenant | 44.4 | 3 |
-| open-high | 29.8 | 2 |
-| tenant-open | 18.3 | 3 |
-| cursor-page2 | 64.0 | 2 |
-| tenant-random | 1.8 | 3 |
-| cursor-random | 61.8 | 2 |
+| global-open | 59.7 | 2 |
+| tenant | 41.1 | 3 |
+| open-high | 24.2 | 2 |
+| tenant-open | 17.2 | 3 |
+| cursor-page2 | 58.9 | 2 |
+| tenant-random | 2.3 | 3 |
+| cursor-random | 57.9 | 2 |
 
 **04-variant-c-prefetch.json** — p95 / SQL per workload:
 
 | workload | p95 ms | SQL max |
 |---|---|---|
-| global-open | 8.4 | 3 |
-| tenant | 5.3 | 4 |
-| open-high | 5.7 | 3 |
+| global-open | 7.4 | 3 |
+| tenant | 5.7 | 4 |
+| open-high | 5.9 | 3 |
 | tenant-open | 5.6 | 4 |
-| cursor-page2 | 5.8 | 3 |
-| tenant-random | 3.2 | 4 |
-| cursor-random | 5.3 | 3 |
+| cursor-page2 | 8.0 | 3 |
+| tenant-random | 3.3 | 4 |
+| cursor-random | 9.8 | 3 |
 
 **06-incomplete-no-keyset.json** — p95 / SQL per workload:
 
 | workload | p95 ms | SQL max |
 |---|---|---|
-| global-open | 301.8 | 2 |
-| tenant | 211.2 | 3 |
-| open-high | 72.3 | 2 |
-| tenant-open | 64.8 | 3 |
-| cursor-page2 | 278.9 | 2 |
-| tenant-random | 1.7 | 3 |
-| cursor-random | 282.6 | 2 |
+| global-open | 276.7 | 2 |
+| tenant | 195.2 | 3 |
+| open-high | 70.3 | 2 |
+| tenant-open | 62.8 | 3 |
+| cursor-page2 | 278.4 | 2 |
+| tenant-random | 1.8 | 3 |
+| cursor-random | 281.0 | 2 |
 
 ## Notes
 

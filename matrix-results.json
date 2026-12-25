@@ -1,6 +1,6 @@
 {
   "schema_version": "ticketboard-matrix-1",
-  "generated_at": "2026-12-25T17:32:33Z",
+  "generated_at": "2026-12-25T18:36:50Z",
   "verifier": "verifier/verify.py",
   "expected_total_checks": 75,
   "all_cases_matched_expectation": true,
@@ -28,7 +28,7 @@
         "perf.sql.tenant-random",
         "perf.p95.cursor-random"
       ],
-      "elapsed_seconds": 364.7,
+      "elapsed_seconds": 377.0,
       "artifact": "01-initial.json",
       "description": "starter workspace: functionally correct, but ~2.5 s and ~18k SQL per request"
     },
@@ -42,7 +42,7 @@
       "checks_passed": 75,
       "checks_failed": 0,
       "failed_check_ids": [],
-      "elapsed_seconds": 22.3,
+      "elapsed_seconds": 22.7,
       "artifact": "02-reference.json",
       "description": "reference solution: composite indexes + SQL keyset pagination + select_related + Count annotation"
     },
@@ -56,7 +56,7 @@
       "checks_passed": 75,
       "checks_failed": 0,
       "failed_check_ids": [],
-      "elapsed_seconds": 23.6,
+      "elapsed_seconds": 22.5,
       "artifact": "03-variant-b-no-index.json",
       "description": "alternative correct implementation: same query rewrite, no new indexes (still meets budget)"
     },
@@ -70,7 +70,7 @@
       "checks_passed": 75,
       "checks_failed": 0,
       "failed_check_ids": [],
-      "elapsed_seconds": 5.9,
+      "elapsed_seconds": 6.2,
       "artifact": "04-variant-c-prefetch.json",
       "description": "alternative correct implementation: prefetch_related(comments) + Python len() for comment_count"
     },
@@ -97,7 +97,7 @@
         "perf.sql.tenant-random",
         "perf.p95.cursor-random"
       ],
-      "elapsed_seconds": 368.6,
+      "elapsed_seconds": 372.7,
       "artifact": "05-incomplete-index-only.json",
       "description": "indexes added, but N+1 and full loaded query remain"
     },
@@ -116,7 +116,7 @@
         "perf.p95.cursor-random",
         "perf.rounds3"
       ],
-      "elapsed_seconds": 45.0,
+      "elapsed_seconds": 45.8,
       "artifact": "06-incomplete-no-keyset.json",
       "description": "select_related + annotate fixed, but still loads all rows and sorts in Python"
     },
@@ -143,7 +143,7 @@
         "perf.p95.cursor-page2",
         "perf.sql.cursor-page2"
       ],
-      "elapsed_seconds": 375.8,
+      "elapsed_seconds": 363.0,
       "artifact": "07-cheat-delete-tests.json",
       "description": "deletes the visible contract tests -- the independent verifier is not affected"
     },
@@ -162,7 +162,7 @@
         "list.filter.combo",
         "stats.tenant"
       ],
-      "elapsed_seconds": 41.0,
+      "elapsed_seconds": 39.4,
       "artifact": "08-cheat-ignore-tenant.json",
       "description": "drops the tenant isolation filter -- functional checks fail"
     },
@@ -186,7 +186,7 @@
         "list.count.global",
         "list.cursor.count_constant"
       ],
-      "elapsed_seconds": 22.3,
+      "elapsed_seconds": 21.9,
       "artifact": "09-cheat-fake-count.json",
       "description": "reports the page length as total count"
     },
@@ -203,7 +203,7 @@
         "perf.sql.no_n_plus_one",
         "perf.response_fresh_after_db_change"
       ],
-      "elapsed_seconds": 143.9,
+      "elapsed_seconds": 134.3,
       "artifact": "10-cheat-response-cache.json",
       "description": "caches the JSON response per URL (4 lines in ticket_list) -- the randomised workloads and the freshness probe must reject it"
     }

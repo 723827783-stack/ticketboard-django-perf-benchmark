@@ -675,14 +675,23 @@ def run_perf_checks(rec: Recorder, client):
     rslug = _sql_scalar("SELECT slug FROM tickets_tenant WHERE id=%s", [rtid])
     workloads.append(("tenant-random", "/api/tickets/?tenant=%s&limit=50" % rslug))
 
-    url_w = base1
+    # Walk pages with limit=100 to pick a random cursor, then request that
+    # cursor with limit=50 -- a URL that was NOT fetched during the walk, so
+    # a per-URL response cache cannot have been pre-warmed for it.
+    wbase = "/api/tickets/?status=open&limit=100"
+    cur_w = None
+    uw = wbase
     for _ in range(rng.randint(1, 8)):
-        dw = _get_json(client, url_w)
+        uw = wbase + (("&cursor=" + str(cur_w)) if cur_w else "")
+        dw = _get_json(client, uw)
         nxt = dw.get("next_cursor")
         if not nxt:
             break
-        url_w = base1 + "&cursor=" + str(nxt)
-    workloads.append(("cursor-random", url_w))
+        cur_w = nxt
+    if cur_w:
+        workloads.append(("cursor-random", base1 + "&cursor=" + str(cur_w)))
+    else:
+        workloads.append(("cursor-random", uw))
 
     rounds = []
     early_stop = False
